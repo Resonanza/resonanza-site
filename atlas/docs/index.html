@@ -112,6 +112,20 @@
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #082018; color: #eef5f0; border: 1px solid #173f30; }
   .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(61,220,155,0.28); }
   .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: rgba(8,32,24,0.92); color: #3ddc9b; border: 1px solid #3ddc9b; font-weight: 700; }
+  .cell-label span { display: block; width: 34px; line-height: 22px; text-align: center; font-size: 12.5px; font-weight: 700; color: #eef5f0; text-shadow: 0 0 3px #04140f, 0 0 3px #04140f; cursor: pointer; }
+  .barc-cluster { background: rgba(56,189,248,0.28); border-radius: 20px; }
+  .barc-cluster div { background: rgba(8,32,24,0.92); color: var(--sky); border: 1px solid var(--sky); font-weight: 700; }
+  .grid2, .atlas-grid > *, .vis-cap > * { min-width: 0; }
+  @media (max-width: 600px) {
+    .wrap { padding-left: 14px; padding-right: 14px; }
+    h1 { font-size: 27px; }
+    #real-map { height: 440px; }
+    .atlas-grid, .glossary { grid-template-columns: minmax(0, 1fr); }
+    .area-card, .gloss-item, .story-box { overflow-wrap: anywhere; }
+    a.btn, button { max-width: 100%; }
+    input[type=search] { min-width: 0 !important; width: 100%; }
+    .leaflet-control-attribution { font-size: 9px; }
+  }
   @media print { .sticky-warn, .toolbar, .controls, nav.topbar { display: none !important; } body { background: #fff; color: #111; } }
 </style>
 <script src="/assets/vf-metrics.js" data-page="atlas-docs" defer></script>
@@ -147,7 +161,7 @@
     </div>
   </header>
 
-  <h2 id="field-map" data-en="Interactive Field-Investigation Map (Density Grid + Radius Search)" data-pt="Mapa Interativo de Investigação (Grade de Densidade + Busca por Raio)">Interactive Field-Investigation Map (Density Grid + Radius Search)</h2>
+  <h2 id="field-map" data-en="Interactive Field-Investigation Map (Clustered Density + Radius Search)" data-pt="Mapa Interativo de Investigação (Densidade Agrupada + Busca por Raio)">Interactive Field-Investigation Map (Clustered Density + Radius Search)</h2>
   <div class="sticky-warn" role="note" aria-labelledby="scientific-limit">
     <strong id="scientific-limit" data-en="SCIENTIFIC LIMIT:" data-pt="LIMITE CIENTÍFICO:">SCIENTIFIC LIMIT:</strong>
     <span data-en=" Spatial proximity (&lt;= 1 km) is a screening indicator, NOT evidence of contamination or hydraulic connection. Confirming risk requires casing, cement, depth, and direct water sampling." data-pt=" Proximidade espacial (&lt;= 1 km) é indicador de triagem, NÃO evidência de contaminação nem ligação hidráulica. Confirmar risco exige revestimento, cimento, profundidade e coleta direta de água."> Spatial proximity (&lt;= 1 km) is a screening indicator, NOT evidence of contamination or hydraulic connection. Confirming risk requires casing, cement, depth, and direct water sampling.</span>
@@ -155,8 +169,8 @@
   <div class="map-shell">
     <div class="toolbar">
       <span style="font-size:12.5px;color:var(--muted);" data-en="Case-study shortcuts:" data-pt="Atalhos regionais:">Case-study shortcuts:</span>
-      <button onclick="flyCase(-14.2, -52.5, 4, false)">Brazil (Default)</button>
-      <button onclick="flyCase(-1.55, -48.72, 11, true)" style="border-color:var(--sky);color:var(--sky);">Barcarena (PA)</button>
+      <button onclick="flyHome()">Brazil (Default)</button>
+      <button onclick="flyCase(-1.55, -48.72, 10, true)" style="border-color:var(--sky);color:var(--sky);">Barcarena (PA)</button>
       <button onclick="flyCase(-5.45, -36.9, 8, true)">Acu / Potiguar (RN)</button>
       <button onclick="flyCase(-12.55, -38.45, 9, true)">Reconcavo (BA)</button>
       <button onclick="flyCase(-4.85, -65.1, 7, true)">Amazon / Solimoes (AM)</button>
@@ -192,13 +206,14 @@
       </span>
     </div>
     <div class="map-legend">
-      <span><span class="dot" style="background:#3ddc9b;"></span><span data-en="Cell: mostly abandoned" data-pt="Célula: maioria abandonados">Cell: mostly abandoned</span></span>
-      <span><span class="dot" style="background:#f87171;"></span><span data-en="Cell: mostly injection" data-pt="Célula: maioria injeção">Cell: mostly injection</span></span>
-      <span><span class="dot" style="background:#fbbf24;"></span><span data-en="Cell: mostly ceded for water" data-pt="Célula: maioria cedidos para água">Cell: mostly ceded for water</span></span>
-      <span><span class="dot" style="background:#38bdf8;"></span><span data-en="Barcarena SIAGAS water well (public register)" data-pt="Poço de água SIAGAS em Barcarena (cadastro público)">Barcarena SIAGAS water well (public register)</span></span>
-      <span data-en="Circle size follows the number of wells counted in the cell." data-pt="O tamanho do círculo acompanha o número de poços contados na célula.">Circle size follows the number of wells counted in the cell.</span>
+      <span data-en="Bubble = number of screened oil wells in that area" data-pt="Bolha = número de poços de petróleo triados na área">Bubble = number of screened oil wells in that area</span>
+      <span data-en="Zoom in for 0.25&deg; cells (darker = more wells)" data-pt="Aproxime para ver as células de 0,25&deg; (mais forte = mais poços)">Zoom in for 0.25&deg; cells (darker = more wells)</span>
+      <span><span class="dot" style="background:#3ddc9b;"></span><span data-en="Mostly abandoned" data-pt="Maioria abandonados">Mostly abandoned</span></span>
+      <span><span class="dot" style="background:#f87171;"></span><span data-en="Mostly injection" data-pt="Maioria injeção">Mostly injection</span></span>
+      <span><span class="dot" style="background:#fbbf24;"></span><span data-en="Mostly ceded for water" data-pt="Maioria cedidos para água">Mostly ceded for water</span></span>
+      <span><span class="dot" style="background:#38bdf8;"></span><span data-en="Water wells, Barcarena (SIAGAS; gold = unlabeled aquifer)" data-pt="Poços de água, Barcarena (SIAGAS; dourado = aquífero sem rótulo)">Water wells, Barcarena (SIAGAS; gold = unlabeled aquifer)</span></span>
     </div>
-    <p id="density-note" style="margin:10px 0 0;font-size:13px;color:var(--muted);" data-en="<strong>Density view:</strong> the oil-well screening is drawn as counts per 0.25&deg; cell (about 27 km on a side), placed at the cell centre. It does not show individual wells, names or exact positions. Per-well results are available on request at <a href='https://resonanza.com.br' target='_blank' rel='noopener'>resonanza.com.br</a>." data-pt="<strong>Visão de densidade:</strong> a triagem de poços de petróleo aparece como contagens por célula de 0,25&deg; (cerca de 27 km de lado), posicionadas no centro da célula. Não mostra poços individuais, nomes nem posições exatas. Resultados poço a poço estão disponíveis sob pedido em <a href='https://resonanza.com.br' target='_blank' rel='noopener'>resonanza.com.br</a>."><strong>Density view:</strong> the oil-well screening is drawn as counts per 0.25&deg; cell (about 27 km on a side), placed at the cell centre. It does not show individual wells, names or exact positions. Per-well results are available on request at <a href="https://resonanza.com.br" target="_blank" rel="noopener">resonanza.com.br</a>.</p>
+    <p id="density-note" style="margin:10px 0 0;font-size:13px;color:var(--muted);" data-en="Counts are aggregated by 0.25&deg; cell (about 27 km on a side): no individual wells, names or exact positions. Per-well results are available on request at <a href='https://resonanza.com.br' target='_blank' rel='noopener'>resonanza.com.br</a>." data-pt="As contagens são agregadas em células de 0,25&deg; (cerca de 27 km de lado): sem poços individuais, nomes ou posições exatas. Resultados poço a poço estão disponíveis sob pedido em <a href='https://resonanza.com.br' target='_blank' rel='noopener'>resonanza.com.br</a>.">Counts are aggregated by 0.25&deg; cell (about 27 km on a side): no individual wells, names or exact positions. Per-well results are available on request at <a href="https://resonanza.com.br" target="_blank" rel="noopener">resonanza.com.br</a>.</p>
   </div>
 
 
@@ -402,7 +417,11 @@ const MAP_CELL_DEG = 0.25;
 const MAP_CELLS = [[-29.875, -55.875, 1, 0, 0, 1, "RS"], [-29.375, -49.875, 1, 0, 0, 1, "RS"], [-28.125, -51.625, 1, 0, 0, 1, "RS"], [-28.125, -51.125, 1, 0, 0, 1, "RS"], [-27.625, -51.875, 1, 0, 0, 1, "RS"], [-27.625, -51.625, 1, 0, 0, 1, "RS"], [-27.375, -51.875, 0, 0, 1, 1, "SC"], [-27.125, -52.375, 1, 0, 0, 1, "SC"], [-27.125, -51.125, 1, 0, 0, 1, "SC"], [-26.875, -50.875, 1, 0, 0, 1, "SC"], [-26.375, -52.625, 1, 0, 0, 1, "SC"], [-26.125, -50.375, 1, 0, 0, 1, "SC"], [-24.625, -52.125, 2, 0, 0, 2, "PR"], [-24.625, -51.875, 3, 0, 0, 3, "PR"], [-23.125, -55.125, 1, 0, 0, 1, "MS"], [-22.875, -47.625, 0, 0, 1, 1, "SP"], [-22.375, -54.875, 1, 0, 0, 1, "MS"], [-20.875, -51.875, 0, 0, 1, 1, "MS"], [-20.625, -48.875, 1, 0, 0, 1, "SP"], [-19.625, -39.875, 24, 8, 0, 32, "ES"], [-19.375, -39.875, 20, 1, 0, 21, "ES"], [-19.125, -39.875, 44, 0, 0, 44, "ES"], [-19.125, -39.625, 35, 0, 0, 35, "ES"], [-18.875, -39.875, 54, 6, 0, 60, "ES"], [-18.625, -39.875, 7, 0, 0, 7, "ES"], [-17.875, -46.875, 1, 0, 0, 1, "MG"], [-16.875, -43.875, 2, 0, 0, 2, "MG"], [-15.625, -38.875, 1, 0, 0, 1, "BA"], [-14.125, -39.125, 1, 0, 0, 1, "BA"], [-13.875, -38.875, 1, 0, 0, 1, "BA"], [-12.875, -38.375, 7, 0, 0, 7, "BA"], [-12.625, -38.625, 1, 0, 0, 1, "BA"], [-12.625, -38.375, 28, 0, 0, 28, "BA"], [-12.625, -38.125, 1, 0, 0, 1, "BA"], [-12.375, -38.625, 1, 0, 0, 1, "BA"], [-12.375, -38.375, 33, 1, 1, 35, "BA"], [-12.375, -38.125, 25, 0, 0, 25, "BA"], [-12.125, -38.625, 1, 0, 0, 1, "BA"], [-12.125, -38.375, 5, 1, 0, 6, "BA"], [-12.125, -38.125, 29, 6, 0, 35, "BA"], [-11.875, -38.125, 1, 0, 0, 1, "BA"], [-11.875, -37.875, 3, 0, 3, 6, "BA"], [-11.625, -38.875, 2, 0, 0, 2, "BA"], [-11.625, -38.625, 1, 0, 0, 1, "BA"], [-11.625, -38.375, 1, 0, 0, 1, "BA"], [-11.375, -38.875, 1, 0, 0, 1, "BA"], [-11.125, -38.875, 0, 0, 2, 2, "BA"], [-11.125, -38.625, 2, 0, 0, 2, "BA"], [-11.125, -37.125, 17, 0, 1, 18, "SE"], [-10.875, -37.375, 3, 0, 0, 3, "SE"], [-10.875, -37.125, 21, 1, 0, 22, "SE"], [-10.875, -36.875, 21, 0, 0, 21, "SE"], [-10.625, -37.125, 199, 112, 0, 311, "SE"], [-10.625, -36.875, 123, 152, 0, 275, "SE"], [-10.625, -36.625, 6, 0, 0, 6, "SE"], [-10.375, -38.875, 1, 0, 0, 1, "BA"], [-10.375, -36.625, 2, 0, 0, 2, "SE"], [-9.875, -36.125, 19, 1, 0, 20, "AL"], [-9.875, -35.875, 1, 0, 0, 1, "AL"], [-9.625, -35.875, 23, 1, 0, 24, "AL"], [-9.625, -35.625, 31, 0, 0, 31, "AL"], [-8.625, -37.875, 1, 0, 0, 1, "PE"], [-8.375, -34.875, 1, 0, 0, 1, "PE"], [-8.125, -34.875, 0, 0, 1, 1, "PE"], [-7.625, -72.625, 1, 0, 0, 1, "AC"], [-7.625, -34.875, 1, 0, 0, 1, "PE"], [-7.375, -40.125, 0, 0, 2, 2, "CE/PE"], [-6.625, -42.875, 1, 0, 0, 1, "PI"], [-6.625, -38.625, 1, 0, 0, 1, "PB"], [-6.375, -46.125, 1, 0, 0, 1, "MA"], [-5.875, -46.125, 1, 0, 0, 1, "MA"], [-5.625, -47.375, 1, 0, 0, 1, "MA"], [-5.625, -44.375, 1, 0, 0, 1, "MA"], [-5.625, -37.875, 0, 0, 2, 2, "RN"], [-5.625, -37.625, 3, 0, 3, 6, "RN"], [-5.625, -37.375, 0, 0, 11, 11, "RN"], [-5.625, -37.125, 20, 0, 3, 23, "RN"], [-5.375, -44.625, 1, 0, 0, 1, "MA"], [-5.375, -37.875, 0, 0, 7, 7, "CE/RN"], [-5.375, -37.625, 0, 0, 16, 16, "RN"], [-5.375, -37.375, 0, 0, 12, 12, "RN"], [-5.375, -37.125, 1, 0, 13, 14, "RN"], [-5.375, -36.875, 0, 0, 19, 19, "RN"], [-5.375, -36.625, 0, 0, 14, 14, "RN"], [-5.375, -36.375, 0, 0, 1, 1, "RN"], [-5.375, -35.625, 1, 0, 1, 2, "RN"], [-5.125, -65.625, 1, 0, 0, 1, "AM"], [-5.125, -44.875, 1, 0, 0, 1, "MA"], [-5.125, -43.875, 1, 0, 0, 1, "MA"], [-5.125, -37.875, 0, 0, 1, 1, "CE"], [-5.125, -37.625, 0, 0, 2, 2, "RN"], [-5.125, -37.375, 52, 0, 21, 73, "RN"], [-5.125, -37.125, 0, 0, 10, 10, "RN"], [-5.125, -36.875, 3, 0, 16, 19, "RN"], [-5.125, -36.625, 0, 0, 13, 13, "RN"], [-5.125, -36.375, 1, 0, 15, 16, "RN"], [-5.125, -36.125, 1, 0, 4, 5, "RN"], [-5.125, -35.875, 0, 0, 1, 1, "RN"], [-4.875, -66.875, 1, 0, 0, 1, "AM"], [-4.875, -66.375, 4, 0, 0, 4, "AM"], [-4.875, -66.125, 1, 0, 0, 1, "AM"], [-4.875, -65.375, 18, 2, 0, 20, "AM"], [-4.875, -65.125, 14, 1, 0, 15, "AM"], [-4.875, -37.625, 3, 0, 5, 8, "CE/RN"], [-4.875, -37.375, 5, 0, 4, 9, "RN"], [-4.875, -37.125, 4, 0, 10, 14, "RN"], [-4.875, -36.875, 6, 0, 1, 7, "RN"], [-4.625, -65.625, 1, 0, 0, 1, "AM"], [-4.625, -65.375, 4, 0, 0, 4, "AM"], [-4.625, -64.875, 1, 0, 0, 1, "AM"], [-4.625, -45.125, 1, 0, 0, 1, "MA"], [-4.625, -44.375, 1, 0, 0, 1, "MA"], [-4.625, -37.625, 1, 0, 2, 3, "CE"], [-4.625, -37.375, 0, 0, 3, 3, "CE"], [-4.375, -44.875, 1, 0, 0, 1, "MA"], [-4.125, -45.625, 1, 0, 0, 1, "MA"], [-4.125, -44.875, 1, 0, 0, 1, "MA"], [-3.875, -61.375, 1, 0, 0, 1, "AM"], [-3.875, -59.125, 2, 0, 0, 2, "AM"], [-3.375, -60.625, 2, 0, 0, 2, "AM"], [-3.375, -45.125, 2, 0, 0, 2, "MA"], [-3.125, -67.875, 1, 0, 0, 1, "AM"], [-2.875, -60.125, 1, 0, 0, 1, "AM"], [-2.875, -43.375, 1, 0, 0, 1, "MA"], [-2.875, -42.875, 2, 0, 0, 2, "MA"], [-2.875, -42.375, 2, 0, 0, 2, "MA"], [-2.875, -42.125, 2, 0, 0, 2, "MA"], [-2.625, -58.125, 4, 0, 0, 4, "AM"], [-2.625, -45.375, 1, 0, 0, 1, "MA"], [-2.625, -43.375, 1, 0, 0, 1, "MA"], [-2.625, -42.875, 1, 0, 0, 1, "MA"], [-2.375, -57.875, 1, 0, 0, 1, "AM"], [-2.375, -44.875, 1, 0, 0, 1, "MA"], [-2.375, -43.375, 1, 0, 0, 1, "MA"], [-1.625, -55.875, 1, 0, 0, 1, "PA"], [-1.625, -52.625, 1, 0, 0, 1, "PA"]];
 const BARC_WELLS = [[-1.54833, -48.73694, "1500009240", "Unlabeled", "252.0", "5.82", "90.4", "58.8"], [-1.55528, -48.745, "1500004512", "Pirabas", "220.0", "5.5", "", ""], [-1.56528, -48.74639, "1500004513", "Pirabas", "220.0", "6.16", "94.5", "61.4"], [-1.59556, -48.77833, "1500004713", "Unlabeled", "220.0", "6.6", "", ""], [-1.55805, -48.74667, "1500004511", "Pirabas", "220.0", "5.86", "", ""], [-1.57722, -48.77222, "1500004622", "Barreiras", "206.0", "5.5", "", ""], [-1.57639, -48.77278, "1500004377", "Barreiras", "206.0", "5.5", "", ""], [-1.57083, -48.75444, "1500007335", "Unlabeled", "205.0", "6.1", "110.5", "71.8"], [-1.53722, -48.73222, "1500004520", "Barreiras", "203.0", "5.0", "", ""], [-1.54472, -48.72778, "1500004516", "Pirabas", "202.0", "5.5", "", ""], [-1.54361, -48.72611, "1500004627", "Barreiras", "202.0", "5.5", "", ""], [-1.54389, -48.72667, "1500004517", "Pirabas", "202.0", "5.5", "117.4", "76.3"], [-1.54, -48.72778, "1500004521", "Barreiras", "202.0", "6.0", "", ""], [-1.54139, -48.72556, "1500008009", "Barreiras", "200.0", "4.22", "39.6", "25.7"], [-1.53517, -48.72678, "1500012577", "Unlabeled", "200.0", "5.82", "", ""], [-1.53917, -48.72917, "1500004518", "Barreiras", "200.0", "6.0", "", ""], [-1.53805, -48.73056, "1500004519", "Barreiras", "200.0", "5.0", "", ""], [-1.54111, -48.72667, "1500008011", "Unlabeled", "200.0", "4.6", "39.5", "25.7"], [-1.57611, -48.77444, "1500004378", "Barreiras", "200.0", "6.07", "", ""], [-1.56778, -48.75472, "1500009421", "Unlabeled", "200.0", "7.1", "69.0", "44.9"], [-1.57028, -48.75306, "1500009239", "Unlabeled", "200.0", "6.01", "66.3", "43.1"], [-1.54194, -48.72722, "1500008010", "Unlabeled", "200.0", "4.4", "49.0", "31.9"], [-1.57167, -48.75444, "1500009242", "Unlabeled", "197.5", "5.1", "82.0", "53.3"], [-1.56111, -48.74389, "1500004510", "Pirabas", "176.0", "5.86", "", ""], [-1.59361, -48.77833, "1500004714", "Unlabeled", "166.0", "6.34", "", ""], [-1.56083, -48.74833, "1500004509", "Pirabas", "162.8", "5.84", "", ""], [-1.58583, -48.78528, "1500004715", "Unlabeled", "153.0", "6.46", "", ""], [-1.57222, -48.73472, "1500007840", "Barreiras", "103.0", "4.56", "30.1", "19.6"], [-1.52972, -48.62417, "1500010381", "Unlabeled", "100.0", "5.11", "70.0", "45.5"], [-1.50694, -48.62083, "1500009237", "Unlabeled", "100.0", "7.12", "306.0", "198.9"], [-1.51694, -48.62667, "1500001238", "Barreiras", "86.0", "4.6", "", ""], [-1.54167, -48.74333, "1500004692", "Unlabeled", "81.0", "5.7", "37.0", "24.1"], [-1.54139, -48.74305, "1500004691", "Unlabeled", "78.5", "5.5", "41.5", "27.0"], [-1.5175, -48.75611, "1500009623", "Barreiras", "75.0", "6.2", "88.7", "57.7"], [-1.60167, -48.73528, "1500009424", "Unlabeled", "64.0", "4.8", "24.49", "15.9"], [-1.54722, -48.72861, "1500004522", "Barreiras", "60.0", "4.6", "", ""], [-1.54722, -48.72889, "1500004629", "Barreiras", "60.0", "4.5", "45.5", "29.6"], [-1.54611, -48.72805, "1500004524", "Barreiras", "60.0", "4.4", "", ""], [-1.54667, -48.72833, "1500004523", "Barreiras", "60.0", "4.6", "", ""], [-1.54722, -48.72917, "1500008012", "Barreiras", "60.0", "6.03", "81.0", "52.6"], [-1.55056, -48.74, "1500007356", "Barreiras", "51.0", "5.2", "28.0", "18.2"], [-1.56861, -48.74861, "1500006654", "Barreiras", "50.0", "4.28", "26.0", "16.9"], [-1.56389, -48.76194, "1500009238", "Unlabeled", "50.0", "3.65", "7.0", "4.5"], [-1.51972, -48.62167, "1500010386", "Unlabeled", "50.0", "4.6", "78.0", "50.7"], [-1.55083, -48.74, "1500007357", "Barreiras", "50.0", "6.0", "24.0", "15.6"], [-1.52222, -48.62722, "1500007209", "Barreiras", "50.0", "5.5", "203.2", "132.1"], [-1.54306, -48.60139, "1500010380", "Unlabeled", "48.0", "4.42", "54.0", "35.1"], [-1.54361, -48.72694, "1500008007", "Barreiras", "46.0", "4.4", "48.6", "31.6"], [-1.57611, -48.73639, "1500011096", "Unlabeled", "45.0", "4.89", "65.5", "42.6"], [-1.54278, -48.72722, "1500004514", "Barreiras", "42.0", "7.5", "64.7", "42.1"], [-1.52111, -48.65222, "1500008014", "Barreiras", "40.97", "3.98", "134.2", "87.2"], [-1.50667, -48.62, "1500004741", "Unlabeled", "40.0", "7.5", "300.0", "195.0"], [-1.57444, -48.73472, "1500010384", "Unlabeled", "40.0", "4.56", "36.0", "23.4"], [-1.5825, -48.73056, "1500011092", "Unlabeled", "40.0", "4.83", "57.5", "37.4"], [-1.51361, -48.68972, "1500012483", "Unlabeled", "40.0", "4.72", "73.0", "47.5"], [-1.53667, -48.68083, "1500010385", "Unlabeled", "40.0", "4.95", "60.5", "39.3"], [-1.57194, -48.74305, "1500004699", "Unlabeled", "38.0", "6.0", "26.8", "17.4"], [-1.57389, -48.74, "1500009234", "Unlabeled", "36.0", "4.33", "35.1", "22.8"], [-1.58361, -48.73056, "1500007829", "Barreiras", "36.0", "4.74", "32.9", "21.4"], [-1.52083, -48.61389, "1500011091", "Unlabeled", "35.0", "4.83", "63.5", "41.3"], [-1.52083, -48.65222, "1500008015", "Barreiras", "33.0", "3.88", "130.3", "84.7"], [-1.57917, -48.72917, "1500008742", "Unlabeled", "32.0", "4.96", "30.6", "19.9"], [-1.61475, -48.70508, "1500012601", "Unlabeled", "32.0", "4.75", "59.5", "38.7"], [-1.595, -48.54111, "1500008286", "Barreiras", "31.6", "4.26", "4144.0", "2693.6"], [-1.60722, -48.73611, "1500009241", "Unlabeled", "30.0", "4.8", "", ""], [-1.52556, -48.67583, "1500008454", "Barreiras", "30.0", "5.4", "141.4", "91.9"], [-1.53917, -48.67861, "1500009427", "Unlabeled", "30.0", "4.9", "57.5", "37.4"], [-1.59472, -48.54028, "1500008285", "Barreiras", "30.0", "4.22", "49.17", "32.0"], [-1.58722, -48.75389, "1500009235", "Unlabeled", "30.0", "6.42", "65.5", "42.6"], [-1.5325, -48.68417, "1500008451", "Barreiras", "27.0", "5.01", "376.0", "244.4"], [-1.565, -48.76611, "1500009236", "Unlabeled", "26.7", "3.59", "278.6", "181.1"], [-1.56667, -48.75528, "1500011097", "Unlabeled", "26.0", "5.89", "159.62", "103.8"], [-1.66806, -48.63472, "1500010382", "Unlabeled", "26.0", "4.95", "68.5", "44.5"], [-1.57389, -48.73917, "1500009428", "Unlabeled", "26.0", "4.88", "70.5", "45.8"], [-1.56861, -48.73528, "1500011088", "Unlabeled", "20.0", "5.9", "12.95", "8.4"], [-1.51994, -48.64375, "1500012615", "Unlabeled", "20.0", "5.86", "47.0", "30.6"]];
 
-const map = L.map('real-map', { preferCanvas: true }).setView([-14.2, -52.5], 4);
+// Zoom is capped so that a 0.25 degree cell is always seen as an area, never as a position.
+const MAX_ZOOM = 10;
+const CELL_VIEW_ZOOM = 8;
+const HOME_BOUNDS = [[-31, -72], [0, -35]];
+const map = L.map('real-map', { preferCanvas: true, maxZoom: MAX_ZOOM, zoomSnap: 0.5 }).fitBounds(HOME_BOUNDS);
 const darkBase = L.layerGroup([
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ | Public Sources: ANP, SGB/SIAGAS, SGB/RIMAS, NASA/GFZ GRACE',
@@ -456,8 +475,9 @@ if (location.protocol !== 'file:' && !location.hostname.endsWith('.github.io') &
   }).catch(() => {});
 }
 
-let clusterGroup = L.markerClusterGroup({ chunkedLoading: true, maxClusterRadius: 42 });
+let clusterGroup = L.layerGroup();
 let cellGroup = L.layerGroup();
+let barcGroup = L.layerGroup();
 let regionalGroup = L.layerGroup();
 let radiusCircle = null;
 let lastQueryCenter = null;
@@ -509,7 +529,27 @@ function cellPopup(c) {
     `<a href="https://siagasweb.sgb.gov.br/" target="_blank" rel="noopener">SGB/SIAGAS</a>`;
 }
 
-function cellRadiusPx(n) { return Math.min(28, 4.5 + 1.3 * Math.sqrt(n)); }
+// Bubble showing a number of wells (the sum, for clusters), in the marker cluster style.
+function wellsIcon(n, extra) {
+  const size = n < 10 ? 'small' : (n < 100 ? 'medium' : 'large');
+  return L.divIcon({
+    html: `<div><span>${n}</span></div>`, iconSize: [40, 40],
+    className: 'marker-cluster wells-icon ' + (extra || 'marker-cluster-' + size)
+  });
+}
+function newOilClusters() {
+  return L.markerClusterGroup({
+    maxClusterRadius: 42, spiderfyOnMaxZoom: false,
+    iconCreateFunction: cl => wellsIcon(cl.getAllChildMarkers().reduce((s, m) => s + m.options.wells, 0))
+  });
+}
+// Clusters below CELL_VIEW_ZOOM, shaded grid cells from there on.
+function syncCellView() {
+  const near = map.getZoom() >= CELL_VIEW_ZOOM;
+  const [on, off] = near ? [cellGroup, clusterGroup] : [clusterGroup, cellGroup];
+  map.removeLayer(off);
+  if (!map.hasLayer(on)) map.addLayer(on);
+}
 
 function barcPopup(b) {
   const [lat, lon, id, aq, depth, ph, ec, tds] = b;
@@ -523,9 +563,14 @@ function barcPopup(b) {
 function rebuildLayers() {
   map.removeLayer(clusterGroup);
   map.removeLayer(cellGroup);
+  map.removeLayer(barcGroup);
   map.removeLayer(regionalGroup);
-  clusterGroup = L.markerClusterGroup({ chunkedLoading: true, maxClusterRadius: 42 });
+  clusterGroup = newOilClusters();
   cellGroup = L.layerGroup();
+  barcGroup = L.markerClusterGroup({
+    maxClusterRadius: 42,
+    iconCreateFunction: cl => wellsIcon(cl.getChildCount(), 'barc-cluster')
+  });
   regionalGroup = L.layerGroup();
 
   const showAb = document.getElementById('ly-ab').checked;
@@ -535,21 +580,28 @@ function rebuildLayers() {
   const showReg = document.getElementById('ly-reg').checked;
 
   const half = MAP_CELL_DEG / 2;
-  MAP_CELLS.forEach(c => {
+  const visible = MAP_CELLS.map(c => {
     const vis = [showAb ? c[2] : 0, showInj ? c[3] : 0, showCed ? c[4] : 0];
-    const n = vis[0] + vis[1] + vis[2];
-    if (!n) return;
+    return { c, vis, n: vis[0] + vis[1] + vis[2] };
+  }).filter(v => v.n);
+  const maxN = Math.max(2, ...visible.map(v => v.n));
+
+  visible.forEach(({ c, vis, n }) => {
     const color = CAT_COLORS[vis.indexOf(Math.max(...vis))];
-    L.rectangle([[c[0] - half, c[1] - half], [c[0] + half, c[1] + half]], {
-      color: color, weight: 0.7, opacity: 0.55, fillColor: color, fillOpacity: 0.07, interactive: false
-    }).addTo(cellGroup);
-    const m = L.circleMarker([c[0], c[1]], {
-      radius: cellRadiusPx(n), color: '#04140f', weight: 0.8, fillColor: color, fillOpacity: 0.8,
-      bubblingMouseEvents: false
+    const icon = n > 1 ? wellsIcon(n) : L.divIcon({
+      html: `<span class="dot" style="background:${color};border:1px solid #04140f;width:12px;height:12px;margin:0;display:block;"></span>`,
+      className: '', iconSize: [12, 12]
     });
-    m.bindPopup(() => cellPopup(c));
-    m.bindTooltip(String(n), { direction: 'top' });
-    m.addTo(cellGroup);
+    L.marker([c[0], c[1]], { icon, wells: n }).bindPopup(() => cellPopup(c)).addTo(clusterGroup);
+
+    // The square lets clicks through (radius query); its number opens the popup.
+    L.rectangle([[c[0] - half, c[1] - half], [c[0] + half, c[1] + half]], {
+      color: color, weight: 1, opacity: 0.6, fillColor: color,
+      fillOpacity: 0.1 + 0.45 * Math.log(n) / Math.log(maxN), interactive: false
+    }).addTo(cellGroup);
+    L.marker([c[0], c[1]], {
+      icon: L.divIcon({ html: `<span>${n}</span>`, className: 'cell-label', iconSize: [34, 22] })
+    }).bindPopup(() => cellPopup(c)).addTo(cellGroup);
   });
 
   if (showBarc) {
@@ -557,7 +609,7 @@ function rebuildLayers() {
       const color = b[3] === 'Unlabeled' ? '#fbbf24' : '#38bdf8';
       const m = L.circleMarker([b[0], b[1]], { radius: 6, color: '#04140f', weight: 0.9, fillColor: color, fillOpacity: 0.92 });
       m.bindPopup(barcPopup(b));
-      clusterGroup.addLayer(m);
+      barcGroup.addLayer(m);
     });
   }
 
@@ -580,10 +632,11 @@ function rebuildLayers() {
   }
 
   map.addLayer(regionalGroup);
-  map.addLayer(cellGroup);
-  map.addLayer(clusterGroup);
+  map.addLayer(barcGroup);
+  syncCellView();
 }
 rebuildLayers();
+map.on('zoomend', syncCellView);
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -629,6 +682,8 @@ function clearRadius() {
   renderRadiusStatus();
 }
 map.on('click', e => runRadiusQuery(e.latlng.lat, e.latlng.lng));
+
+function flyHome() { map.flyToBounds(HOME_BOUNDS, { duration: 0.8 }); }
 
 function flyCase(lat, lon, z, query) {
   map.flyTo([lat, lon], z, { duration: 0.8 });
