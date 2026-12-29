@@ -110,8 +110,8 @@
   a { color: var(--emerald); }
   footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #082018; color: #eef5f0; border: 1px solid #173f30; }
-  .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(61,220,155,0.28); }
-  .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: rgba(8,32,24,0.92); color: #3ddc9b; border: 1px solid #3ddc9b; font-weight: 700; }
+  .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(6,95,70,0.30); }
+  .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: #065f46; color: #fff; border: 2px solid #fff; font-weight: 700; font-size: 13px; box-shadow: 0 1px 6px rgba(0,0,0,0.45); }
   .cell-label span { display: block; width: 34px; line-height: 22px; text-align: center; font-size: 12.5px; font-weight: 700; color: #eef5f0; text-shadow: 0 0 3px #04140f, 0 0 3px #04140f; cursor: pointer; }
   .barc-cluster { background: rgba(56,189,248,0.28); border-radius: 20px; }
   .barc-cluster div { background: rgba(8,32,24,0.92); color: var(--sky); border: 1px solid var(--sky); font-weight: 700; }
@@ -421,7 +421,7 @@ const BARC_WELLS = [[-1.54833, -48.73694, "1500009240", "Unlabeled", "252.0", "5
 const MAX_ZOOM = 10;
 const CELL_VIEW_ZOOM = 8;
 const HOME_BOUNDS = [[-31, -72], [0, -35]];
-const map = L.map('real-map', { preferCanvas: true, maxZoom: MAX_ZOOM, zoomSnap: 0.5 }).fitBounds(HOME_BOUNDS);
+const map = L.map('real-map', { preferCanvas: true, maxZoom: MAX_ZOOM, zoomSnap: 1 }).fitBounds(HOME_BOUNDS);
 const darkBase = L.layerGroup([
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ | Public Sources: ANP, SGB/SIAGAS, SGB/RIMAS, NASA/GFZ GRACE',
@@ -430,7 +430,7 @@ const darkBase = L.layerGroup([
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 16
   })
-]).addTo(map);
+]);
 
 const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
   attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics | ANP, SGB/SIAGAS, GRACE',
@@ -442,10 +442,11 @@ const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19
 });
 
+osmLayer.addTo(map);
 const baseLayers = {
-  'Dark Atlas (Default)': darkBase,
-  'Satellite Imagery': satLayer,
-  'OpenStreetMap': osmLayer
+  'Map (Default)': osmLayer,
+  'Satellite': satLayer,
+  'Dark': darkBase
 };
 const layerCtrl = L.control.layers(baseLayers, null, { position: 'topright' }).addTo(map);
 
@@ -470,8 +471,6 @@ if (location.protocol !== 'file:' && !location.hostname.endsWith('.github.io') &
     layerCtrl.addBaseLayer(azDark, 'Azure Maps Dark');
     layerCtrl.addBaseLayer(azSat, 'Azure Maps Satellite');
     layerCtrl.addBaseLayer(azRoad, 'Azure Maps Road');
-    map.removeLayer(darkBase);
-    azDark.addTo(map);
   }).catch(() => {});
 }
 
@@ -607,7 +606,7 @@ function rebuildLayers() {
   if (showBarc) {
     BARC_WELLS.forEach(b => {
       const color = b[3] === 'Unlabeled' ? '#fbbf24' : '#38bdf8';
-      const m = L.circleMarker([b[0], b[1]], { radius: 6, color: '#04140f', weight: 0.9, fillColor: color, fillOpacity: 0.92 });
+      const m = L.circleMarker([b[0], b[1]], { radius: 7, color: '#04140f', weight: 2, fillColor: color, fillOpacity: 0.92 });
       m.bindPopup(barcPopup(b));
       barcGroup.addLayer(m);
     });
