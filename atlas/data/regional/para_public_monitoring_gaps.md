@@ -6,7 +6,7 @@ This note summarizes strictly **public** agency records (SGB/CPRM SIAGAS, SGB/RI
 
 - **SIAGAS registered groundwater wells in Para (PA):** `3,313`
 - **ANP registered oil & gas wells in Para (PA):** `102`
-- **ANP x SIAGAS <= 1 km proximity screening pairs in Para:** `2` (see `data/national/oil_wells_near_freshwater_1km.csv`)
+- **ANP x SIAGAS <= 1 km proximity screening pairs in Para:** `2` (see the PA row of `data/national/summary_by_state.csv`; per-well results available on request)
 
 ## Public RIMAS Federal Monitoring Gap
 

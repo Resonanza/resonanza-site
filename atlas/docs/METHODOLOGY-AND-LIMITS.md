@@ -20,7 +20,7 @@ Every number in this repository separates **Observed**, **Extracted**, **Calcula
    - Out of 485 legacy water reports passing a 5% ion charge-balance check, **234 close within <= 0.1%**. That level of precision across historic analyses strongly indicates **sodium was calculated by difference** rather than measured analytically.
    - Closed charge balance verifies OCR reading fidelity, not analytical measurement of Na.
    - Elevated K/Na (> 0.10 meq/L) flags possible KCl drilling-mud contamination; **TDS = 0.65 * EC** systematically underestimates high-salinity brines (> 150 g/L).
-   - Only **114** formation-water records currently remain as candidates under ongoing geological review.
+   - Only **114** formation-water records currently remain as candidates. They are not yet reviewed by a registered professional; values were read from public documents by machine and checked against the source by the author.
 
 3. **Potiguar Acu 3D model uncertainty:**
    - Spatially blocked cross-validation across 451 wells yields a **24 m median error** within **<= 10 km** of a control well (95% CI 18-34 m), rising to **55-70 m** at 15-30 km (unvalidated beyond 30 km) (22,232 grid points). The 90% prediction intervals cover **88.5% (399/451)** of wells.

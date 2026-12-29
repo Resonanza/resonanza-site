@@ -114,11 +114,11 @@
     <div class="case-grid">
       <div class="slot"><b>1. Original Data</b>31,363 oil/gas wells (ANP public CSV/shapefiles) and 157,282 groundwater wells (SGB/SIAGAS) across 26 Brazilian states and 44 basins.</div>
       <div class="slot"><b>2. Technical Challenges</b>Inconsistent coordinate precision, mixed basin spelling (accented vs ASCII), legacy 2000s registrations (~75% of SIAGAS), and ~10% approximate coordinates that inflate naive spatial joins.</div>
-      <div class="slot"><b>3. Architecture</b>Deterministic SQLite normalization layer feeding precomputed 1 km spatial triage tables, static CSV exports, and a client-side Leaflet + MarkerCluster web GIS with canvas rendering and client-side haversine radius queries.</div>
-      <div class="slot"><b>4. Implementation</b>Normalized basin taxonomy (44 canonical basins), separated raw vs. strict filters (tubular, precise coords, in-use), and serialized compact coordinate arrays directly into a zero-backend static explorer with CSV export.</div>
-      <div class="slot"><b>5. Validation</b><code>scripts/reproduce_summary.py</code> deterministically verifies all 1,526 rows (1,010 abandoned + 293 injection/disposal across 19 states + 223 ceded wells) against state and basin totals (12/12 checks passing).</div>
+      <div class="slot"><b>3. Architecture</b>Deterministic SQLite normalization layer feeding precomputed 1 km spatial triage tables, static state and basin CSV exports, and a client-side Leaflet web GIS that draws the screening as a 0.25-degree density grid (per-well results on request) with canvas rendering and client-side haversine radius sums.</div>
+      <div class="slot"><b>4. Implementation</b>Normalized basin taxonomy (44 canonical basins), separated raw vs. strict filters (tubular, precise coords, in-use), and serialized a compact grid of per-cell counts directly into a zero-backend static explorer with CSV export of the aggregated cells.</div>
+      <div class="slot"><b>5. Validation</b><code>scripts/reproduce_summary.py</code> deterministically cross-checks the published aggregates of the 1,526 screening records (1,010 abandoned + 293 injection/disposal across 19 states + 223 ceded wells): headline metrics, state and basin totals, and the map density grid (37/37 checks passing).</div>
       <div class="slot lim"><b>6. Limitations</b>1 km proximity is spatial triage, not hydraulic connectivity. Stricter filters narrow 1,303 to ~830 pairs; local verification requires casing, cement, depth, and water sampling.</div>
-      <div class="slot contrib"><b>7. My Technical Contributions</b>Designed schema normalization, epistemic labeling (<code>estimated_screening</code>), strict-vs-broad filter separation, Leaflet MarkerCluster + radius query UI, and automated CSV integrity checks.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Designed schema normalization, epistemic labeling (<code>estimated_screening</code>), strict-vs-broad filter separation, Leaflet density-grid + radius query UI, and automated CSV integrity checks.</div>
     </div>
   </article>
 
@@ -185,7 +185,7 @@
       <div class="slot"><b>3. Architecture</b>Standalone Python stoichiometric auditor (<code>models/charge_balance_audit.py</code>) coupled with PHREEQC (<code>phreeqc.dat</code> and <code>pitzer.dat</code>) equilibrium modeling and Davisson &amp; Criss linear regression (<code>models/crossing_studies/a03_mistura</code>).</div>
       <div class="slot"><b>4. Implementation</b>Added three independent quality flags: 5% charge-balance pass (485 reports; 385 with all 6 ions measured), &lt;=0.1% calculated-Na suspicion flag (234 of 485), and K/Na &gt; 0.10 meq mud-contamination flag (16 of 47 K-measured reports).</div>
       <div class="slot"><b>5. Validation</b>Reconcavo brines match published Davisson &amp; Criss Basinal Fluid Line (slope 0.971 / intercept 131 vs 0.967 / 140); unit tests verify calculated-Na and KCl-mud flags deterministically.</div>
-      <div class="slot lim"><b>6. Limitations</b>6 of 120 initial candidates failed page-by-page manual inspection, leaving 114 formation-water candidates under geological review. BFL alignment shows compatibility with Na-Ca exchange, not proof of mechanism.</div>
+      <div class="slot lim"><b>6. Limitations</b>6 of 120 initial candidates failed page-by-page manual inspection, leaving 114 formation-water candidates not yet reviewed by a registered professional; values were read from public documents by machine and checked against the source by the author. BFL alignment shows compatibility with Na-Ca exchange, not proof of mechanism.</div>
       <div class="slot contrib"><b>7. My Technical Contributions</b>Built <code>charge_balance_audit.py</code>, uncovered the &lt;=0.1% calculated-Na artifact and 0.65*EC brine bias through manual page audits, and implemented reproducible A03 tests.</div>
     </div>
   </article>
