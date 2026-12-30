@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Suporte · Support | ResonAnza Atlas &amp; Atlas Agro</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#112f28;--pine:#09382f;--muted:#46615a;--sea:#006553;--paper:#faf9f3;--rule:#b7c9be;--lime:#d6ed99;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.065rem/1.62 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(69rem,90%);margin-inline:auto}
+a{color:var(--sea);text-underline-offset:.2em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.15em}
+a:focus-visible{outline:3px solid #a64803;outline-offset:5px;border-radius:2px}
+header{background:var(--pine);color:var(--paper)}
+header a{color:var(--lime)}
+header a:focus-visible{outline-color:#ffce76}
+.mast,.languages,footer,.port{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.25rem;flex-wrap:wrap}
+.mast{padding-block:1.25rem;border-bottom:1px solid #55786e}
+.brand{font:1.7rem/1.25 var(--serif);color:inherit;text-decoration:none;letter-spacing:-.04em}
+.languages,.index,footer,.product,.port{font-size:.93rem}
+.languages{gap:1rem}
+.languages a,.index a,footer a,.port a{display:inline-flex;align-items:center;min-height:2.75rem}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(2.2rem,5vw,4rem) 0}
+.hero svg{position:absolute;width:39%;height:100%;right:-4%;top:0;z-index:-1}
+.product{margin:0;color:#c1dfd3;letter-spacing:.02em}
+h1,h2{font:normal 2rem/1.12 var(--serif);letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,4.9rem);margin:.24em 0}
+.intro{font-size:1.15rem;line-height:1.5;max-width:min(52ch,63%);margin:0;color:#e3f1ea}
+.port{padding:1.05rem 0;border-bottom:1px solid var(--rule)}
+.port a:first-child{font-weight:650;font-size:1.0625rem}
+.layout{display:grid;grid-template-columns:14rem minmax(0,43rem);gap:clamp(2rem,7vw,6rem);padding:2.6rem 0 3.6rem;align-items:start}
+.index{position:sticky;top:1rem;display:flex;flex-direction:column}
+.index a{text-decoration:none;line-height:1.35;padding:.5rem 0;border-bottom:1px solid var(--rule)}
+.index a:hover{text-decoration:underline}
+.index strong{padding-bottom:.6rem}
+section{scroll-margin-top:1.4rem}
+section+section{border-top:1px solid var(--rule);padding-top:2rem;margin-top:2rem}
+h2{margin:0 0 .65em}
+p,ul,ol{margin:.8em 0 0}
+li+li{margin-top:.55em}
+ul,ol{padding-left:1.4em}
+li::marker{color:var(--sea);font-weight:650}
+.note{border-left:.24rem solid var(--sea);background:#e5efe6;padding:1rem 1.25rem;margin-top:1.25rem}
+footer{color:var(--muted);border-top:1px solid var(--rule);padding:1.3rem 0 2rem}
+article:focus{outline:none}
+@supports selector(article:has(:target)){
+  #en{display:none}
+  #en:target,#en:has(:target){display:block}
+  main:has(#en:target) #pt-br,main:has(#en :target) #pt-br{display:none}
+}
+@media(max-width:52rem){
+  .layout{display:block;padding:1.75rem 0 2.4rem}
+  .index{position:static;flex-direction:row;flex-wrap:wrap;gap:0 1.1rem;margin-bottom:2rem}
+  .index strong{width:100%;padding:0}
+  .hero svg{opacity:.28;width:58%;right:-15%}
+  .intro{max-width:54ch}
+  .port{padding:.65rem 0;column-gap:1.5rem}
+  h2{font-size:1.75rem}
+}
+@media(max-width:31rem){
+  .mast{padding:.65rem 0}
+  .hero svg{display:none}
+  .brand{font-size:1.45rem}
+  .languages{gap:.75rem}
+  .port{display:block}
+  .port a{display:flex}
+  .note{padding:.8rem 1rem}
+  body,.intro{font-size:1rem}
+}
+@media print{
+  @page{margin:17mm}
+  body{font-size:10.5pt;line-height:1.4}
+  body,header,.note{color:#111;background:white}
+  .wrap{width:100%}
+  .index,.languages,.hero svg,.port a:last-child,footer a{display:none}
+  .hero,.mast,.layout,footer,.port{display:block;padding:.5rem 0}
+  .intro,.product,a,header a{color:#111;max-width:100%}
+  h1{font-size:28pt}h2{font-size:17pt}
+  section+section{padding-top:.75rem;margin-top:.75rem}
+  p,li,.note{orphans:3;widows:3}
+  h2{break-after:avoid}
+  .note,li{break-inside:avoid}
+
+}
+</style>
+</head>
+<body>
+<main>
+<article id="pt-br" lang="pt-BR" tabindex="-1" aria-labelledby="pt-br-title">
+<header>
+  <div class="mast wrap">
+    <a class="brand" href="https://resonanza.com.br/">ResonAnza</a>
+    <nav class="languages" aria-label="Idioma">
+      <span aria-current="true">Português</span>
+      <a lang="en" hreflang="en" href="#en">English</a>
+    </nav>
+  </div>
+  <div class="hero wrap"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="#85b9a3" opacity=".68"><path d="M-5 112 C92 115 106 190 203 80 S306 41 375 -38"/><path d="M-5 119 C92 122 106 198 203 90 S306 53 375 -27"/><path d="M-5 126 C92 129 106 206 203 100 S306 65 375 -16"/><path d="M-5 133 C92 136 106 214 203 110 S306 77 375 -5"/><path d="M-5 140 C92 143 106 222 203 120 S306 89 375 6"/><path d="M-5 147 C92 150 106 230 203 130 S306 101 375 17"/><path d="M-5 154 C92 157 106 238 203 140 S306 113 375 28"/><path d="M-5 161 C92 164 106 246 203 150 S306 125 375 39"/><path d="M-5 168 C92 171 106 254 203 160 S306 137 375 50"/><path d="M-5 175 C92 178 106 262 203 170 S306 149 375 61"/><path d="M-5 182 C92 185 106 270 203 180 S306 161 375 72"/><path d="M-5 189 C92 192 106 278 203 190 S306 173 375 83"/><path d="M-5 196 C92 199 106 286 203 200 S306 185 375 94"/><path d="M-5 203 C92 206 106 294 203 210 S306 197 375 105"/><path d="M-5 210 C92 213 106 302 203 220 S306 209 375 116"/><path d="M-5 217 C92 220 106 310 203 230 S306 221 375 127"/><path d="M-5 224 C92 227 106 318 203 240 S306 233 375 138"/><path d="M-5 231 C92 234 106 326 203 250 S306 245 375 149"/></g><path d="M195 38v151m-6-151h12m-12 151h12" stroke="#d6ed99" stroke-width="2"/><circle cx="195" cy="189" r="5" fill="#d6ed99"/></svg>
+    <p class="product">ResonAnza Atlas · ResonAnza Atlas Agro</p>
+    <h1 id="pt-br-title">Suporte</h1>
+    <p class="intro">Consulte o mapa, confira a ordem de coleta e peça ajuda sem compartilhar dados de campo.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="port"><a href="mailto:contato@resonanza.com.br?subject=ResonAnza%20%C2%B7%20Suporte">contato@resonanza.com.br</a><a href="../privacidade/index.html#pt-br">Privacidade <span aria-hidden="true">&nbsp;→</span></a></div>
+  <div class="layout">
+    <nav class="index" aria-label="Nesta página">
+      <strong>Nesta página</strong>
+      <a href="#pt-br-ajuda">Como pedir ajuda</a>
+      <a href="#pt-br-atlas">Mapa do Atlas</a>
+      <a href="#pt-br-exemplo">Exemplo do Atlas Agro</a>
+      <a href="#pt-br-operador">Versão do operador</a>
+      <a href="#pt-br-demonstracao">Demonstração guiada</a>
+    </nav>
+    <div>
+      <section id="pt-br-ajuda" tabindex="-1">
+        <h2>Como pedir ajuda</h2>
+        <p>Escreva para <a href="mailto:contato@resonanza.com.br">contato@resonanza.com.br</a>. No assunto, inclua <strong>Atlas</strong> ou <strong>Atlas Agro</strong> e uma descrição curta, como “Atlas Agro · impressão da lista”. Inclua três detalhes para ajudar a equipe a reproduzir o problema.</p>
+        <ul><li>Você usou o mapa público, o arquivo de demonstração ou a versão local do operador?</li><li>Qual navegador e dispositivo usou? Em que etapa surgiu a dúvida?</li><li>O que esperava ver e o que apareceu? Use um código fictício do exemplo, se necessário.</li></ul>
+        <p class="note">Não envie senhas, coordenadas, laudos nem arquivos do projeto. Se precisar de uma captura de tela, recorte a área relevante e oculte nomes, endereços e outros identificadores.</p>
+      </section>
+      <section id="pt-br-atlas" tabindex="-1">
+        <h2>Mapa do Atlas</h2>
+        <p>Abra o <a href="https://resonanza.com.br/atlas/docs/index.html">Atlas Aberto do Subsolo e Água do Brasil</a>, o mapa público, e escolha <strong>PT</strong>. Na tabela, use os botões <strong lang="en">By State</strong> (por estado), <strong lang="en">By Basin</strong> (por bacia) ou <strong lang="en">Para Cities</strong> (municípios do Pará); os rótulos aparecem em inglês. Para experimentar, escolha <strong lang="en">Para Cities</strong> e filtre por <strong>Barcarena</strong>. Apague o filtro para voltar à lista.</p>
+        <p><strong>O fundo do mapa ficou vazio?</strong> A visualização depende da conexão com os serviços de mapas. Recarregue a página e confira se a tabela aparece. Se só o fundo falhar, informe a camada selecionada. Não é preciso compartilhar sua localização.</p>
+        <p>Uma contagem baixa pode indicar poucos registros na fonte. O mapa ajuda a escolher o que conferir em campo. A contagem, por si só, não determina vazão, qualidade ou disponibilidade de água.</p>
+      </section>
+      <section id="pt-br-exemplo" tabindex="-1">
+        <h2>Exemplo do Atlas Agro</h2>
+        <p>Se você recebeu o arquivo de demonstração, abra-o em um navegador que execute JavaScript local. O exemplo tem 20 códigos fictícios, de P01 a P20. Não precisa de conexão ou de uma lista da fazenda.</p>
+        <ol><li>Em <strong>Prioridade</strong>, selecione <strong>Maior CE primeiro</strong>. CE é a condutividade elétrica, medida em dS/m.</li><li>Escolha <strong>5</strong> em <strong>Coletas hoje</strong>. A ordem esperada é <strong>P12, P03, P13, P08 e P16</strong>. O primeiro valor é 4,18 dS/m.</li><li>Para conferir os outros poços, use <strong>Ver a ordem completa</strong>. Para gerar a folha de campo, escolha <strong>Imprimir lista</strong>.</li></ol>
+        <p>Em <strong>Completar cadastro</strong>, leituras ausentes ou antigas ganham prioridade. A opção com a penúltima CE é experimental. Uma mudança na ordem pode ser efeito do critério escolhido. A lista orienta a coleta e não atesta a aptidão da água para irrigação.</p>
+      </section>
+      <section id="pt-br-operador" tabindex="-1">
+        <h2>Versão do operador</h2>
+        <p><strong>Não aparece “Usar minha lista”?</strong> Esse controle só existe para o operador. A demonstração utiliza a lista fictícia. No arquivo local do operador, a lista fica na memória da página. Use <strong>Limpar e voltar ao exemplo</strong> para restaurar o exemplo. Guarde o original separadamente antes de fechar ou recarregar.</p>
+      </section>
+      <section id="pt-br-demonstracao" tabindex="-1">
+        <h2>Demonstração guiada</h2>
+        <p>Para pedir uma demonstração em português ou inglês, use o <a href="https://resonanza.com.br/parcerias/#contato">canal de contato da ResonAnza</a> ou escreva diretamente ao suporte. Informe o produto e o idioma. Se já solicitou contato pelo botão <strong lang="en">Contact me</strong> no Microsoft Marketplace, mencione a data aproximada do pedido, sem reenviar dados do projeto.</p>
+      </section>
+    </div>
+  </div>
+  <footer><span>ResonAnza · Belém, Brasil</span><a href="../privacidade/index.html#pt-br">Privacidade</a><a href="#pt-br">Voltar ao início <span aria-hidden="true">&nbsp;↑</span></a></footer>
+</div>
+</article>
+<article id="en" lang="en" tabindex="-1" aria-labelledby="en-title">
+<header>
+  <div class="mast wrap">
+    <a class="brand" href="https://resonanza.com.br/">ResonAnza</a>
+    <nav class="languages" aria-label="Language">
+      <span aria-current="true">English</span>
+      <a lang="pt-BR" hreflang="pt-BR" href="#pt-br">Português</a>
+    </nav>
+  </div>
+  <div class="hero wrap"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="#85b9a3" opacity=".68"><path d="M-5 112 C92 115 106 190 203 80 S306 41 375 -38"/><path d="M-5 119 C92 122 106 198 203 90 S306 53 375 -27"/><path d="M-5 126 C92 129 106 206 203 100 S306 65 375 -16"/><path d="M-5 133 C92 136 106 214 203 110 S306 77 375 -5"/><path d="M-5 140 C92 143 106 222 203 120 S306 89 375 6"/><path d="M-5 147 C92 150 106 230 203 130 S306 101 375 17"/><path d="M-5 154 C92 157 106 238 203 140 S306 113 375 28"/><path d="M-5 161 C92 164 106 246 203 150 S306 125 375 39"/><path d="M-5 168 C92 171 106 254 203 160 S306 137 375 50"/><path d="M-5 175 C92 178 106 262 203 170 S306 149 375 61"/><path d="M-5 182 C92 185 106 270 203 180 S306 161 375 72"/><path d="M-5 189 C92 192 106 278 203 190 S306 173 375 83"/><path d="M-5 196 C92 199 106 286 203 200 S306 185 375 94"/><path d="M-5 203 C92 206 106 294 203 210 S306 197 375 105"/><path d="M-5 210 C92 213 106 302 203 220 S306 209 375 116"/><path d="M-5 217 C92 220 106 310 203 230 S306 221 375 127"/><path d="M-5 224 C92 227 106 318 203 240 S306 233 375 138"/><path d="M-5 231 C92 234 106 326 203 250 S306 245 375 149"/></g><path d="M195 38v151m-6-151h12m-12 151h12" stroke="#d6ed99" stroke-width="2"/><circle cx="195" cy="189" r="5" fill="#d6ed99"/></svg>
+    <p class="product">ResonAnza Atlas · ResonAnza Atlas Agro</p>
+    <h1 id="en-title">Support</h1>
+    <p class="intro">Explore the map, check the sampling order and get help without sharing field data.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="port"><a href="mailto:contato@resonanza.com.br?subject=ResonAnza%20%C2%B7%20Support">contato@resonanza.com.br</a><a href="../privacidade/index.html#en">Privacy <span aria-hidden="true">&nbsp;→</span></a></div>
+  <div class="layout">
+    <nav class="index" aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#en-ajuda">Get help</a>
+      <a href="#en-atlas">Atlas map</a>
+      <a href="#en-exemplo">Atlas Agro example</a>
+      <a href="#en-operador">Operator edition</a>
+      <a href="#en-demonstracao">Guided demo</a>
+    </nav>
+    <div>
+      <section id="en-ajuda" tabindex="-1">
+        <h2>Get help</h2>
+        <p>Email <a href="mailto:contato@resonanza.com.br">contato@resonanza.com.br</a>. Include <strong>Atlas</strong> or <strong>Atlas Agro</strong> and a short description in the subject line, such as “Atlas Agro · printing the list”. To help us reproduce the issue, please answer these questions.</p>
+        <ul><li>Were you using the public map, the demo file or the local operator edition?</li><li>Which browser and device did you use? At which step did the issue occur?</li><li>What did you expect to see and what happened instead? Use a fictional code from the example if needed.</li></ul>
+        <p class="note">Leave out passwords, coordinates, reports and project files. If a screenshot is necessary, crop it to the relevant area and hide names, addresses and other identifiers.</p>
+      </section>
+      <section id="en-atlas" tabindex="-1">
+        <h2>Atlas map</h2>
+        <p>Open the <a href="https://resonanza.com.br/atlas/docs/index.html">Brazil Open Subsurface Water Atlas</a> and select <strong>EN</strong>. The table groups records by state, basin or municipality in Pará. Try selecting <strong>Para Cities</strong> and filtering for <strong>Barcarena</strong>. Clear the filter to return to the list.</p>
+        <p><strong>Is the basemap blank?</strong> The map needs a connection to its imagery providers. Reload the page and check whether the table appears. If only the background is missing, tell us which layer you selected. You do not need to share your location.</p>
+        <p>A low count may reflect sparse source records. The map helps you choose what to check in the field. Counts alone cannot establish well yield, water quality or water availability.</p>
+      </section>
+      <section id="en-exemplo" tabindex="-1">
+        <h2>Atlas Agro example</h2>
+        <p>If you have received the demo file, open it in a browser that runs local JavaScript. The example uses 20 fictional codes, P01 through P20. You do not need an internet connection or a farm’s well list.</p>
+        <ol><li>Under <strong>Priority</strong>, select <strong>Highest EC first</strong>. EC means electrical conductivity, measured in dS/m.</li><li>Set <strong>Samples today</strong> to <strong>5</strong>. The expected order is <strong>P12, P03, P13, P08 and P16</strong>. The first reading is 4.18 dS/m.</li><li>Select <strong>Show full order</strong> to see the other wells. Select <strong>Print list</strong> to produce the field sheet.</li></ol>
+        <p><strong>Complete records</strong> prioritizes missing or outdated readings. The option that uses the previous EC reading is experimental. Changing the criterion may change the order. The list guides sampling and cannot establish whether water is suitable for irrigation.</p>
+      </section>
+      <section id="en-operador" tabindex="-1">
+        <h2>Operator edition</h2>
+        <p><strong>Can’t find “Use my list”?</strong> Only the operator edition offers this control. The demo uses the fictional list. The local operator file keeps your working list in page memory. Select <strong>Clear and restore example</strong> to go back to the sample. Keep the original separately before closing or reloading.</p>
+      </section>
+      <section id="en-demonstracao" tabindex="-1">
+        <h2>Guided demo</h2>
+        <p>For a guided demo in English or Portuguese, use the <a href="https://resonanza.com.br/parcerias/#contato">ResonAnza contact page</a> or email support directly. Tell us the product and your preferred language. If you already selected <strong>Contact me</strong> on Microsoft Marketplace, mention the approximate date of your request without resending project data.</p>
+      </section>
+    </div>
+  </div>
+  <footer><span>ResonAnza · Belém, Brazil</span><a href="../privacidade/index.html#en">Privacy</a><a href="#en">Back to top <span aria-hidden="true">&nbsp;↑</span></a></footer>
+</div>
+</article>
+</main>
+</body>
+</html>
