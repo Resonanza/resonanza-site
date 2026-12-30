@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Privacidade · Privacy | ResonAnza Atlas &amp; Atlas Agro</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#112f28;--pine:#09382f;--muted:#46615a;--sea:#006553;--paper:#faf9f3;--rule:#b7c9be;--lime:#d6ed99;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.065rem/1.62 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(69rem,90%);margin-inline:auto}
+a{color:var(--sea);text-underline-offset:.2em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.15em}
+a:focus-visible{outline:3px solid #a64803;outline-offset:5px;border-radius:2px}
+header{background:var(--pine);color:var(--paper)}
+header a{color:var(--lime)}
+header a:focus-visible{outline-color:#ffce76}
+.mast,.languages,footer,.port{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.25rem;flex-wrap:wrap}
+.mast{padding-block:1.25rem;border-bottom:1px solid #55786e}
+.brand{font:1.7rem/1.25 var(--serif);color:inherit;text-decoration:none;letter-spacing:-.04em}
+.languages,.index,footer,.product,.port{font-size:.93rem}
+.languages{gap:1rem}
+.languages a,.index a,footer a,.port a{display:inline-flex;align-items:center;min-height:2.75rem}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(2.2rem,5vw,4rem) 0}
+.hero svg{position:absolute;width:39%;height:100%;right:-4%;top:0;z-index:-1}
+.product{margin:0;color:#c1dfd3;letter-spacing:.02em}
+h1,h2{font:normal 2rem/1.12 var(--serif);letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,4.9rem);margin:.24em 0}
+.intro{font-size:1.15rem;line-height:1.5;max-width:min(52ch,63%);margin:0;color:#e3f1ea}
+.port{padding:1.05rem 0;border-bottom:1px solid var(--rule)}
+.port a:first-child{font-weight:650;font-size:1.0625rem}
+.layout{display:grid;grid-template-columns:14rem minmax(0,43rem);gap:clamp(2rem,7vw,6rem);padding:2.6rem 0 3.6rem;align-items:start}
+.index{position:sticky;top:1rem;display:flex;flex-direction:column}
+.index a{text-decoration:none;line-height:1.35;padding:.5rem 0;border-bottom:1px solid var(--rule)}
+.index a:hover{text-decoration:underline}
+.index strong{padding-bottom:.6rem}
+section{scroll-margin-top:1.4rem}
+section+section{border-top:1px solid var(--rule);padding-top:2rem;margin-top:2rem}
+h2{margin:0 0 .65em}
+p,ul,ol{margin:.8em 0 0}
+li+li{margin-top:.55em}
+ul,ol{padding-left:1.4em}
+li::marker{color:var(--sea);font-weight:650}
+.note{border-left:.24rem solid var(--sea);background:#e5efe6;padding:1rem 1.25rem;margin-top:1.25rem}
+footer{color:var(--muted);border-top:1px solid var(--rule);padding:1.3rem 0 2rem}
+article:focus{outline:none}
+@supports selector(article:has(:target)){
+  #en{display:none}
+  #en:target,#en:has(:target){display:block}
+  main:has(#en:target) #pt-br,main:has(#en :target) #pt-br{display:none}
+}
+@media(max-width:52rem){
+  .layout{display:block;padding:1.75rem 0 2.4rem}
+  .index{position:static;flex-direction:row;flex-wrap:wrap;gap:0 1.1rem;margin-bottom:2rem}
+  .index strong{width:100%;padding:0}
+  .hero svg{opacity:.28;width:58%;right:-15%}
+  .intro{max-width:54ch}
+  .port{padding:.65rem 0;column-gap:1.5rem}
+  h2{font-size:1.75rem}
+}
+@media(max-width:31rem){
+  .mast{padding:.65rem 0}
+  .hero svg{display:none}
+  .brand{font-size:1.45rem}
+  .languages{gap:.75rem}
+  .port{display:block}
+  .port a{display:flex}
+  .note{padding:.8rem 1rem}
+  body,.intro{font-size:1rem}
+}
+@media print{
+  @page{margin:17mm}
+  body{font-size:10.5pt;line-height:1.4}
+  body,header,.note{color:#111;background:white}
+  .wrap{width:100%}
+  .index,.languages,.hero svg,.port a:last-child,footer a{display:none}
+  .hero,.mast,.layout,footer,.port{display:block;padding:.5rem 0}
+  .intro,.product,a,header a{color:#111;max-width:100%}
+  h1{font-size:28pt}h2{font-size:17pt}
+  section+section{padding-top:.75rem;margin-top:.75rem}
+  p,li,.note{orphans:3;widows:3}
+  h2{break-after:avoid}
+  .note,li{break-inside:avoid}
+  
+}
+</style>
+</head>
+<body>
+<main>
+<article id="pt-br" lang="pt-BR" tabindex="-1" aria-labelledby="pt-br-title">
+<header>
+  <div class="mast wrap">
+    <a class="brand" href="https://resonanza.com.br/">ResonAnza</a>
+    <nav class="languages" aria-label="Idioma">
+      <span aria-current="true">Português</span>
+      <a lang="en" hreflang="en" href="#en">English</a>
+    </nav>
+  </div>
+  <div class="hero wrap"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="#85b9a3" opacity=".68"><path d="M-5 112 C92 115 106 190 203 80 S306 41 375 -38"/><path d="M-5 119 C92 122 106 198 203 90 S306 53 375 -27"/><path d="M-5 126 C92 129 106 206 203 100 S306 65 375 -16"/><path d="M-5 133 C92 136 106 214 203 110 S306 77 375 -5"/><path d="M-5 140 C92 143 106 222 203 120 S306 89 375 6"/><path d="M-5 147 C92 150 106 230 203 130 S306 101 375 17"/><path d="M-5 154 C92 157 106 238 203 140 S306 113 375 28"/><path d="M-5 161 C92 164 106 246 203 150 S306 125 375 39"/><path d="M-5 168 C92 171 106 254 203 160 S306 137 375 50"/><path d="M-5 175 C92 178 106 262 203 170 S306 149 375 61"/><path d="M-5 182 C92 185 106 270 203 180 S306 161 375 72"/><path d="M-5 189 C92 192 106 278 203 190 S306 173 375 83"/><path d="M-5 196 C92 199 106 286 203 200 S306 185 375 94"/><path d="M-5 203 C92 206 106 294 203 210 S306 197 375 105"/><path d="M-5 210 C92 213 106 302 203 220 S306 209 375 116"/><path d="M-5 217 C92 220 106 310 203 230 S306 221 375 127"/><path d="M-5 224 C92 227 106 318 203 240 S306 233 375 138"/><path d="M-5 231 C92 234 106 326 203 250 S306 245 375 149"/></g><path d="M195 38v151m-6-151h12m-12 151h12" stroke="#d6ed99" stroke-width="2"/><circle cx="195" cy="189" r="5" fill="#d6ed99"/></svg>
+    <p class="product">ResonAnza Atlas · ResonAnza Atlas Agro</p>
+    <h1 id="pt-br-title">Privacidade</h1>
+    <p class="intro">Saiba o que acontece quando você consulta o mapa, abre o exemplo de coleta ou pede contato.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="port"><a href="mailto:contato@resonanza.com.br?subject=ResonAnza%20%C2%B7%20Privacidade">contato@resonanza.com.br</a><a href="../suporte/index.html#pt-br">Suporte <span aria-hidden="true">&nbsp;→</span></a></div>
+  <div class="layout">
+    <nav class="index" aria-label="Nesta página">
+      <strong>Nesta página</strong>
+      <a href="#pt-br-seus-dados">Contato e direitos</a>
+      <a href="#pt-br-pedidos">Pedidos de contato</a>
+      <a href="#pt-br-mapa">Mapa público do Atlas</a>
+      <a href="#pt-br-agro">Demonstração do Atlas Agro</a>
+      <a href="#pt-br-retencao">Hospedagem e retenção</a>
+    </nav>
+    <div>
+      <section id="pt-br-seus-dados" tabindex="-1">
+        <h2>Contato e direitos</h2>
+        <p>A ResonAnza (CNPJ 67.046.121/0001-45), de Belém (PA), é a controladora dos dados que recebe nesses canais e responde pelo atendimento. Escreva para <a href="mailto:contato@resonanza.com.br">contato@resonanza.com.br</a> para saber se tratamos seus dados, pedir acesso, correção ou portabilidade, opor-se ao tratamento, revogar um consentimento, perguntar sobre compartilhamento ou solicitar anonimização, bloqueio ou exclusão, quando aplicável (LGPD, art. 18). Você também pode apresentar reclamação à ANPD.</p>
+        <p>Indique qual produto usou, o canal e a data aproximada. Para localizar uma conversa, use o mesmo e-mail do contato inicial, se possível. Evite enviar documentos de identificação. Consulte também os <a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares">direitos dos titulares explicados pela ANPD</a>.</p>
+      </section>
+      <section id="pt-br-pedidos" tabindex="-1">
+        <h2>Pedidos de contato</h2>
+        <p>Se você nos escrever, usamos seu endereço, o nome que informar e a mensagem para responder, investigar o problema ou combinar uma demonstração. Um link de e-mail abre seu aplicativo de correio. Você decide se envia a mensagem. A base legal é a execução de procedimentos preliminares a um contrato, a seu pedido (LGPD, art. 7º, V). Para suporte e para guardar o histórico do contato, a base é o legítimo interesse de atender e acompanhar os pedidos (art. 7º, IX).</p>
+        <p>O pedido de amostra em <a href="https://resonanza.com.br/dados/">resonanza.com.br/dados/</a> recebe nome e empresa, e-mail ou WhatsApp, serviço, quantidade, a descrição do que você quer receber, o código do canal de origem e o horário do envio. Esses dados são guardados no Microsoft Azure e enviados por e-mail à ResonAnza pelo serviço do Google (Gmail), para responder ao pedido (LGPD, art. 7º, V). O servidor recebe o IP da conexão e o usa para limitar envios repetidos, sem gravá-lo junto com o pedido. Se a página não confirmar o envio, ela mostra links para mandar o mesmo texto por WhatsApp ou e-mail; nada vai para esses serviços sem o seu clique.</p>
+        <p>O arquivo da amostra não passa pelo formulário: a página convida você a mandá-lo pelo WhatsApp. Se você nos escrever por lá, a ResonAnza recebe seu número, o nome do perfil, a conversa e os arquivos que enviar, e usa esses dados para preparar a amostra e responder ao pedido (LGPD, art. 7º, V). Retire ou oculte dados de terceiros antes de enviar.</p>
+        <p>Se você escolher <strong lang="en">Contact me</strong> no Microsoft Marketplace e enviar um pedido, a Microsoft poderá encaminhar à ResonAnza o nome, a organização, os dados de contato informados e o assunto de interesse. Usamos a indicação para atender ao pedido. A <a href="https://learn.microsoft.com/en-us/partner-center/referrals/manage-leads" hreflang="en">documentação da Microsoft</a> explica esse encaminhamento.</p>
+        <p class="note">Para conhecer os produtos, basta descrever sua dúvida. Não envie listas de poços, coordenadas, laudos ou dados de terceiros.</p>
+      </section>
+      <section id="pt-br-mapa" tabindex="-1">
+        <h2>Mapa público do Atlas</h2>
+        <p>O <a href="https://resonanza.com.br/atlas/docs/index.html">Atlas Aberto do Subsolo e Água do Brasil</a> mostra registros de fontes públicas. Você pode filtrar as tabelas no navegador sem criar conta. O navegador baixa os componentes do mapa pelo UNPKG e solicita imagens da área visível ao <a href="https://osmfoundation.org/wiki/Privacy_Policy" hreflang="en">OpenStreetMap</a>. As camadas de satélite e de fundo escuro usam a <a href="https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement" hreflang="en">Esri</a>.</p>
+        <p>Esses serviços podem receber o endereço IP, informações do navegador e o recurso solicitado. Os pedidos de imagens indicam a área exibida e o nível de zoom, que podem ser diferentes da sua localização física.</p>
+        <p>O mapa pode registrar uma visualização após cinco segundos de exibição. Para medir o uso do mapa, o contador envia a um serviço de métricas mantido pela ResonAnza na Microsoft Azure o identificador da página, a categoria de origem da visita, o evento e um código aleatório gerado a cada carregamento. Esse serviço pode receber o IP da conexão. A contagem não inclui o texto do filtro e se apoia no legítimo interesse de medir o uso do site (LGPD, art. 7º, IX).</p>
+        <p>Para interromper a contagem, escolha <strong>Desativar</strong> (o botão pode aparecer como <strong lang="en">Opt out</strong>) no rodapé do mapa, quando disponível. O navegador guarda a preferência localmente e pode manter a categoria de origem na sessão. O contador respeita os sinais Global Privacy Control e Do Not Track. A opção não impede os pedidos de imagens.</p>
+      </section>
+      <section id="pt-br-agro" tabindex="-1">
+        <h2>Demonstração do Atlas Agro</h2>
+        <p>O arquivo de demonstração ordena somente 20 poços fictícios, com códigos de P01 a P20. O cálculo ocorre no navegador. Os resumos municipais usam dados públicos agregados e ficam separados da lista fictícia.</p>
+        <p>O arquivo funciona sem conexão e não aceita sua lista. A versão local do operador, distribuída separadamente, permite ordenar uma lista própria na memória da página. Ao limpar a lista, o aplicativo restaura o exemplo. Impressões e arquivos salvos por você permanecem sob seu controle. Se abrir uma referência externa, seu navegador enviará uma solicitação ao site de destino.</p>
+      </section>
+      <section id="pt-br-retencao" tabindex="-1">
+        <h2>Hospedagem e retenção</h2>
+        <p>O site público da ResonAnza usa <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" hreflang="en">GitHub Pages</a>. O GitHub registra e armazena o endereço IP dos visitantes para segurança, mesmo sem uma conta. Estas páginas de privacidade e suporte não carregam o contador do mapa, formulários ou scripts externos.</p>
+        <p>O mesmo contador de visualizações é usado na página inicial, nas páginas de parcerias, serviços, dados, pesquisa, casos, publicações, artigos e Orquestra e nas páginas de estudos do Atlas. Fora as de estudos, essas páginas também carregam fontes do Google Fonts (o Google recebe o endereço IP ao entregá-las) e têm links para o WhatsApp, da Meta, que só recebe dados se você clicar. O site também pode guardar no seu navegador a escolha de idioma e de tema. GitHub, Microsoft, Google, Meta, OpenStreetMap, Esri e UNPKG podem processar dados fora do Brasil.</p>
+        <p>Guardamos mensagens, arquivos recebidos, indicações e pedidos de amostra no e-mail, no WhatsApp, no sistema de indicações e no Azure enquanto forem necessários para atender ao pedido e manter o histórico do contato. Você pode pedir a exclusão a qualquer momento, ressalvada a guarda exigida por lei. Os registros técnicos dos provedores seguem os prazos de cada um. Para saber o que ainda mantemos sobre seu pedido, use o canal de privacidade acima.</p>
+        <p>Esta política cobre as páginas públicas, o contato e os exemplos descritos. Antes de uma avaliação privada com dados reais, é preciso definir o escopo, o acesso e a retenção com a equipe responsável.</p>
+        <p>Atualizado em 30 de dezembro de 2026.</p>
+      </section>
+    </div>
+  </div>
+  <footer><span>ResonAnza · Belém, Brasil</span><a href="../suporte/index.html#pt-br">Suporte</a><a href="#pt-br">Voltar ao início <span aria-hidden="true">&nbsp;↑</span></a></footer>
+</div>
+</article>
+<article id="en" lang="en" tabindex="-1" aria-labelledby="en-title">
+<header>
+  <div class="mast wrap">
+    <a class="brand" href="https://resonanza.com.br/">ResonAnza</a>
+    <nav class="languages" aria-label="Language">
+      <span aria-current="true">English</span>
+      <a lang="pt-BR" hreflang="pt-BR" href="#pt-br">Português</a>
+    </nav>
+  </div>
+  <div class="hero wrap"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g stroke="#85b9a3" opacity=".68"><path d="M-5 112 C92 115 106 190 203 80 S306 41 375 -38"/><path d="M-5 119 C92 122 106 198 203 90 S306 53 375 -27"/><path d="M-5 126 C92 129 106 206 203 100 S306 65 375 -16"/><path d="M-5 133 C92 136 106 214 203 110 S306 77 375 -5"/><path d="M-5 140 C92 143 106 222 203 120 S306 89 375 6"/><path d="M-5 147 C92 150 106 230 203 130 S306 101 375 17"/><path d="M-5 154 C92 157 106 238 203 140 S306 113 375 28"/><path d="M-5 161 C92 164 106 246 203 150 S306 125 375 39"/><path d="M-5 168 C92 171 106 254 203 160 S306 137 375 50"/><path d="M-5 175 C92 178 106 262 203 170 S306 149 375 61"/><path d="M-5 182 C92 185 106 270 203 180 S306 161 375 72"/><path d="M-5 189 C92 192 106 278 203 190 S306 173 375 83"/><path d="M-5 196 C92 199 106 286 203 200 S306 185 375 94"/><path d="M-5 203 C92 206 106 294 203 210 S306 197 375 105"/><path d="M-5 210 C92 213 106 302 203 220 S306 209 375 116"/><path d="M-5 217 C92 220 106 310 203 230 S306 221 375 127"/><path d="M-5 224 C92 227 106 318 203 240 S306 233 375 138"/><path d="M-5 231 C92 234 106 326 203 250 S306 245 375 149"/></g><path d="M195 38v151m-6-151h12m-12 151h12" stroke="#d6ed99" stroke-width="2"/><circle cx="195" cy="189" r="5" fill="#d6ed99"/></svg>
+    <p class="product">ResonAnza Atlas · ResonAnza Atlas Agro</p>
+    <h1 id="en-title">Privacy</h1>
+    <p class="intro">See what happens when you explore the map, open the sampling example or request a response.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="port"><a href="mailto:contato@resonanza.com.br?subject=ResonAnza%20%C2%B7%20Privacy">contato@resonanza.com.br</a><a href="../suporte/index.html#en">Support <span aria-hidden="true">&nbsp;→</span></a></div>
+  <div class="layout">
+    <nav class="index" aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#en-seus-dados">Contact and rights</a>
+      <a href="#en-pedidos">Contact requests</a>
+      <a href="#en-mapa">Public Atlas map</a>
+      <a href="#en-agro">Atlas Agro demo</a>
+      <a href="#en-retencao">Hosting and retention</a>
+    </nav>
+    <div>
+      <section id="en-seus-dados" tabindex="-1">
+        <h2>Contact and rights</h2>
+        <p>ResonAnza (Brazilian company registration CNPJ 67.046.121/0001-45), based in Belém, Pará, Brazil, handles inquiries and is the controller of the information it receives through these channels. Email <a href="mailto:contato@resonanza.com.br">contato@resonanza.com.br</a> to ask whether we process your data, request access, correction or portability, object to processing, withdraw consent, ask about sharing, or request anonymization, blocking or deletion where applicable (LGPD, art. 18). You may also file a complaint with the Brazilian data protection authority (ANPD).</p>
+        <p>Tell us which product and channel you used and roughly when. If possible, write from the address you used originally so we can find the conversation. Please avoid sending identity documents. See the <a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares" hreflang="pt-BR">Brazilian data protection authority’s guide to your rights (in Portuguese)</a>.</p>
+      </section>
+      <section id="en-pedidos" tabindex="-1">
+        <h2>Contact requests</h2>
+        <p>If you email us, we use your address, the name you provide and your message to reply, investigate the issue or arrange a demonstration. An email link opens your mail app. You decide whether to send the message. The legal basis is taking steps at your request before a contract (Brazil’s data protection law, LGPD, art. 7, V). For support and for keeping a record of the contact, the basis is our legitimate interest in answering and following up on requests (art. 7, IX).</p>
+        <p>The <a href="https://resonanza.com.br/dados/" hreflang="pt-BR">sample request form (in Portuguese)</a> receives your name and company, email or WhatsApp number, service, quantity, your description of what you want, a code identifying the channel you came from and the time of sending. These details are stored on Microsoft Azure and emailed to ResonAnza through Google’s mail service (Gmail), to answer the request (LGPD, art. 7, V). The server receives the IP address of the connection and uses it to limit repeated submissions, without saving it with the request. If the page cannot confirm the submission, it shows links to send the same text by WhatsApp or email; nothing goes to those services unless you click.</p>
+        <p>The sample file does not go through the form: the page invites you to send it by WhatsApp. If you message us there, ResonAnza receives your number, profile name, the conversation and any files you send, and uses them to prepare the sample and answer the request (LGPD, art. 7, V). Please remove or hide other people’s data before sending.</p>
+        <p>If you select <strong>Contact me</strong> on Microsoft Marketplace and submit a request, Microsoft may forward your name, organization, contact details and area of interest to ResonAnza. We use the referral to respond to your request. <a href="https://learn.microsoft.com/en-us/partner-center/referrals/manage-leads">Microsoft’s documentation</a> explains how referrals work.</p>
+        <p class="note">A short question is enough to get started. Please leave out well lists, coordinates, reports and other people’s data.</p>
+      </section>
+      <section id="en-mapa" tabindex="-1">
+        <h2>Public Atlas map</h2>
+        <p>The <a href="https://resonanza.com.br/atlas/docs/index.html">Brazil Open Subsurface Water Atlas</a> displays public records. You can filter its tables in your browser without an account. The browser downloads map components from UNPKG and requests images of the visible area from <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap</a>. The satellite and dark layers use <a href="https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement">Esri</a>.</p>
+        <p>These services may receive your IP address, browser information and the resource requested. Map image requests indicate the area on screen and the zoom level, which may differ from your physical location.</p>
+        <p>The map may count a view after five seconds on screen. To measure map usage, the counter sends a page identifier, a referral category, the event and a random ID generated on each page load to a metrics service run by ResonAnza on Microsoft Azure. That service may receive the IP address of the connection. The count excludes the text you enter in the filter and relies on our legitimate interest in measuring site use (LGPD, art. 7, IX).</p>
+        <p>To stop counting, select <strong>Opt out</strong> at the bottom of the map when available. Your browser stores this preference locally and may keep the referral category in session storage. The counter respects Global Privacy Control and Do Not Track signals. Opting out does not stop map image requests.</p>
+      </section>
+      <section id="en-agro" tabindex="-1">
+        <h2>Atlas Agro demo</h2>
+        <p>The demo file ranks only 20 fictional wells, coded P01 through P20. Calculations run in your browser. Municipal summaries use aggregated public data and are separate from the fictional list.</p>
+        <p>The file works offline and does not accept your own list. The separate local operator edition ranks a list you enter and keeps it in memory while the page is open. Clearing it restores the example. Printouts and files you save remain under your control. If you open an external reference, your browser sends a request to the destination site.</p>
+      </section>
+      <section id="en-retencao" tabindex="-1">
+        <h2>Hosting and retention</h2>
+        <p>ResonAnza’s public site uses <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>. GitHub logs and stores visitors’ IP addresses for security, even when they are not signed in. These privacy and support pages load no map counter, forms or external scripts.</p>
+        <p>The same view counter runs on the home page, on the partnerships, services, data, research, cases, publications, articles and Orquestra pages, and on the Atlas study pages. Apart from the study pages, those pages also load fonts from Google Fonts (Google receives your IP address when it serves them) and link to WhatsApp, a Meta service, which receives data only if you click. The site may also store your language and theme choice in your browser. GitHub, Microsoft, Google, Meta, OpenStreetMap, Esri and UNPKG may process data outside Brazil.</p>
+        <p>We keep messages, files we receive, referrals and sample requests in email, on WhatsApp, in the referral system and on Azure for as long as needed to handle the request and keep a record of the contact. You may ask us to delete them at any time, except where the law requires us to keep them. Providers keep their technical logs for their own periods. To ask what we still hold about your request, use the privacy contact above.</p>
+        <p>This policy covers the public pages, inquiries and examples described here. Before a private evaluation involving real data, the parties need to agree on scope, access and retention.</p>
+        <p>Last updated 30 December 2026.</p>
+      </section>
+    </div>
+  </div>
+  <footer><span>ResonAnza · Belém, Brazil</span><a href="../suporte/index.html#en">Support</a><a href="#en">Back to top <span aria-hidden="true">&nbsp;↑</span></a></footer>
+</div>
+</article>
+</main>
+</body>
+</html>
