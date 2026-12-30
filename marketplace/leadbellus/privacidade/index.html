@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Privacidade · Privacy | LeadBellus</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#10233b;--pine:#07101e;--muted:#475770;--sea:#774c0b;--paper:#fbf8f2;--rule:#c8c4be;--lime:#e0bd83;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.065rem/1.62 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(69rem,90%);margin-inline:auto}
+a{color:var(--sea);text-underline-offset:.2em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.15em}
+a:focus-visible{outline:3px solid #a64803;outline-offset:5px;border-radius:2px}
+header{background:var(--pine);color:var(--paper)}
+header a{color:var(--lime)}
+header a:focus-visible{outline-color:#ffce76}
+.mast,.languages,footer,.port{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.25rem;flex-wrap:wrap}
+.mast{padding-block:1.25rem;border-bottom:1px solid #43526a}
+.brand{font:1.7rem/1.25 var(--serif);color:inherit;text-decoration:none;letter-spacing:-.04em}
+.languages,.index,footer,.product,.port{font-size:.93rem}
+.languages{gap:1rem}
+.languages a,.index a,footer a,.port a{display:inline-flex;align-items:center;min-height:2.75rem}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(2.2rem,5vw,4rem) 0}
+.hero svg{position:absolute;width:39%;height:100%;right:-4%;top:0;z-index:-1}
+.product{margin:0;color:#e0bd83;letter-spacing:.02em}
+h1,h2{font:normal 2rem/1.12 var(--serif);letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,4.9rem);margin:.24em 0}
+.intro{font-size:1.15rem;line-height:1.5;max-width:min(52ch,63%);margin:0;color:#e8edf4}
+.port{padding:1.05rem 0;border-bottom:1px solid var(--rule)}
+.port a:first-child{font-weight:650;font-size:1.0625rem}
+.layout{display:grid;grid-template-columns:14rem minmax(0,43rem);gap:clamp(2rem,7vw,6rem);padding:2.6rem 0 3.6rem;align-items:start}
+.index{position:sticky;top:1rem;display:flex;flex-direction:column}
+.index a{text-decoration:none;line-height:1.35;padding:.5rem 0;border-bottom:1px solid var(--rule)}
+.index a:hover{text-decoration:underline}
+.index strong{padding-bottom:.6rem}
+section{scroll-margin-top:1.4rem}
+section+section{border-top:1px solid var(--rule);padding-top:2rem;margin-top:2rem}
+h2{margin:0 0 .65em}
+p,ul,ol{margin:.8em 0 0}
+li+li{margin-top:.55em}
+ul,ol{padding-left:1.4em}
+li::marker{color:var(--sea);font-weight:650}
+.note{border-left:.24rem solid var(--sea);background:#f5ead6;padding:1rem 1.25rem;margin-top:1.25rem}
+footer{color:var(--muted);border-top:1px solid var(--rule);padding:1.3rem 0 2rem}
+article:focus{outline:none}
+@supports selector(article:has(:target)){
+  #en{display:none}
+  #en:target,#en:has(:target){display:block}
+  main:has(#en:target) #pt-br,main:has(#en :target) #pt-br{display:none}
+}
+@media(max-width:52rem){
+  .layout{display:block;padding:1.75rem 0 2.4rem}
+  .index{position:static;flex-direction:row;flex-wrap:wrap;gap:0 1.1rem;margin-bottom:2rem}
+  .index strong{width:100%;padding:0}
+  .hero svg{opacity:.28;width:58%;right:-15%}
+  .intro{max-width:54ch}
+  .port{padding:.65rem 0;column-gap:1.5rem}
+  h2{font-size:1.75rem}
+}
+@media(max-width:31rem){
+  .mast{padding:.65rem 0}
+  .hero svg{display:none}
+  .brand{font-size:1.45rem}
+  .languages{gap:.75rem}
+  .port{display:block}
+  .port a{display:flex}
+  .note{padding:.8rem 1rem}
+  body,.intro{font-size:1rem}
+}
+@media print{
+  @page{margin:17mm}
+  body{font-size:10.5pt;line-height:1.4}
+  body,header,.note{color:#111;background:white}
+  .wrap{width:100%}
+  .index,.languages,.hero svg,.port a:last-child,footer a{display:none}
+  .hero,.mast,.layout,footer,.port{display:block;padding:.5rem 0}
+  .intro,.product,a,header a{color:#111;max-width:100%}
+  h1{font-size:28pt}h2{font-size:17pt}
+  section+section{padding-top:.75rem;margin-top:.75rem}
+  p,li,.note{orphans:3;widows:3}
+  h2{break-after:avoid}
+  .note,li{break-inside:avoid}
+
+}
+
+.brand{display:flex;align-items:center;gap:.45rem;font-weight:bold;letter-spacing:-.025em}
+.brand svg{width:2.3rem;height:2.3rem}
+.brand b{color:#e0bd83}
+.hero{background:radial-gradient(ellipse at right bottom,#162d48,transparent 65%)}
+.hero svg{width:30%;opacity:.52;right:0}
+.intro{max-width:57ch}
+@media(min-width:53rem){.intro{max-width:65%}}
+@media(max-width:52rem){.hero svg{display:none}}
+@media print{.brand b,.brand{color:#111}.hero{background:white}.brand svg{display:none}}
+</style></head><body><main><article lang="pt-br" id="pt-br" tabindex="-1"><header><div class="wrap"><div class="mast"><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <rect width="96" height="96" rx="20" fill="#07101e"/>
+  <path d="M48 12C34 21 20 38 20 57c0 16 12 25 28 31" fill="none" stroke="#C9A060" stroke-width="6" stroke-linecap="round"/>
+  <path d="M48 12c14 9 28 26 28 45 0 16-12 25-28 31" fill="none" stroke="#C9A060" stroke-width="6" stroke-linecap="round"/>
+  <path d="M48 35v48" stroke="#C9A060" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="48" cy="30" r="7" fill="#C9A060"/>
+</svg>
+<span>Lead<b>Bellus</b></span></div><nav class="languages" aria-label="Idioma / Language"><a href="#pt-br" lang="pt-BR">Português</a><a href="#en" lang="en">English</a></nav></div><div class="hero"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+
+  <path d="M48 12C34 21 20 38 20 57c0 16 12 25 28 31" fill="none" stroke="#C9A060" stroke-width="6" stroke-linecap="round"/>
+  <path d="M48 12c14 9 28 26 28 45 0 16-12 25-28 31" fill="none" stroke="#C9A060" stroke-width="6" stroke-linecap="round"/>
+  <path d="M48 35v48" stroke="#C9A060" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="48" cy="30" r="7" fill="#C9A060"/>
+</svg>
+<p class="product">LeadBellus · Demonstração guiada</p><h1>Privacidade</h1><p class="intro">Quais dados entram na conversa com a ResonAnza e como participar sem expor informações de pacientes.</p></div></div></header>
+<div class="wrap"><div class="port"><a href="../suporte/index.html#pt-br">Suporte · LeadBellus</a><span>ResonAnza · Microsoft Marketplace</span></div><div class="layout"><nav class="index"><strong>Nesta página</strong><a href="#pt-br-1">Contato comercial</a><a href="#pt-br-2">Exemplo fictício</a><a href="#pt-br-3">No navegador</a><a href="#pt-br-4">Pedidos e correções</a><a href="#pt-br-5">Responsabilidade e retenção</a></nav><div><section id="pt-br-1"><h2>Contato comercial</h2><p>Ao escolher <strong>Contact me</strong> no Microsoft Marketplace, você solicita uma conversa com a ResonAnza, publicadora autorizada do LeadBellus nesta oferta. A Microsoft pode encaminhar os dados profissionais informados, como nome, empresa, e-mail e pergunta, para tratar do pedido. O contato não cria conta nem reserva horário.</p></section>
+<section id="pt-br-2"><h2>Exemplo fictício</h2><p>Na demonstração guiada, a recepção compara três rascunhos em português para uma pergunta inventada sobre horários. Deixe em branco o nome da clínica. Não cole conversas reais, mesmo que tenha apagado o nome da pessoa.</p><p class="note">Não inclua nomes de pacientes, telefones, fotos, sintomas, prontuários ou dados de consultas no pedido, no exercício ou no suporte.</p></section>
+<section id="pt-br-3"><h2>No navegador</h2><p>Na versão local revisada, o exemplo de horário gera sugestões no navegador. A página lê um contador local de uso. Outras situações podem enviar o texto ao servidor e ficam fora deste roteiro. Esta página cobre apenas a demonstração guiada e os contatos relacionados.</p></section>
+<section id="pt-br-4"><h2>Pedidos e correções</h2><p>Para perguntar sobre o uso dos seus dados de contato, solicitar acesso ou correção ou pedir exclusão quando aplicável, escreva para <a href="mailto:contato@leadbellus.com.br">contato@leadbellus.com.br</a>. Informe o canal usado e o que deseja verificar. Não anexe documentos de identidade nem repita informações sensíveis.</p></section>
+<section id="pt-br-5"><h2>Responsabilidade e retenção</h2><p>A ResonAnza (CNPJ 67.046.121/0001-45, Belém, PA) controla os dados de contato que recebe para esta oferta. Para agendar uma demonstração a seu pedido, usamos os dados necessários às tratativas pré-contratuais (LGPD, art. 7º, V). Para responder a dúvidas, prestar suporte e manter o histórico da conversa, usamos o legítimo interesse de atender às solicitações (art. 7º, IX).</p><p>A equipe de atendimento usa o sistema de indicações da Microsoft e o e-mail. Mantemos os dados pelo tempo necessário para atender à solicitação e acompanhar o contato, respeitando obrigações legais de guarda. Os provedores de e-mail e a Microsoft podem processar dados fora do Brasil. O GitHub Pages registra o IP da visita para segurança. Os prazos de retenção dos registros técnicos são definidos pelos respectivos provedores.</p><p>Para tratar da oferta, escreva para <a href="mailto:contato@leadbellus.com.br">contato@leadbellus.com.br</a>. Para suporte técnico, use <a href="mailto:suporte@leadbellus.com.br">suporte@leadbellus.com.br</a>.</p></section>
+</div></div><footer><span>LeadBellus · Demonstração guiada</span><a href="#pt-br">Voltar ao início</a></footer></div></article><article lang="en" id="en" tabindex="-1"><header><div class="wrap"><div class="mast"><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <rect width="96" height="96" rx="20" fill="#07101e"/>
+  <path d="M48 12C34 21 20 38 20 57c0 16 12 25 28 31" fill="none" stroke="#C9A060" stroke-width="6" stroke-linecap="round"/>
+  <path d="M48 12c14 9 28 26 28 45 0 16-12 25-28 31" fill="none" stroke="#C9A060" stroke-width="6" stroke-linecap="round"/>
+  <path d="M48 35v48" stroke="#C9A060" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="48" cy="30" r="7" fill="#C9A060"/>
+</svg>
+<span>Lead<b>Bellus</b></span></div><nav class="languages" aria-label="Idioma / Language"><a href="#pt-br" lang="pt-BR">Português</a><a href="#en" lang="en">English</a></nav></div><div class="hero"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+
+  <path d="M48 12C34 21 20 38 20 57c0 16 12 25 28 31" fill="none" stroke="#C9A060" stroke-width="6" stroke-linecap="round"/>
+  <path d="M48 12c14 9 28 26 28 45 0 16-12 25-28 31" fill="none" stroke="#C9A060" stroke-width="6" stroke-linecap="round"/>
+  <path d="M48 35v48" stroke="#C9A060" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="48" cy="30" r="7" fill="#C9A060"/>
+</svg>
+<p class="product">LeadBellus · Guided demo</p><h1>Privacy</h1><p class="intro">What information is involved when you contact ResonAnza and how to take part without sharing patient details.</p></div></div></header>
+<div class="wrap"><div class="port"><a href="../suporte/index.html#en">Support · LeadBellus</a><span>ResonAnza · Microsoft Marketplace</span></div><div class="layout"><nav class="index"><strong>On this page</strong><a href="#en-1">Business inquiry</a><a href="#en-2">Fictional example</a><a href="#en-3">In the browser</a><a href="#en-4">Data requests</a><a href="#en-5">Responsibility and retention</a></nav><div><section id="en-1"><h2>Business inquiry</h2><p>Choosing <strong>Contact me</strong> on Microsoft Marketplace requests a conversation with ResonAnza, the authorized publisher for this LeadBellus offer. Microsoft may forward the business details you provide, such as your name, organization, email and question, to handle your request. This does not create an account or book an appointment.</p></section>
+<section id="en-2"><h2>Fictional example</h2><p>In the guided demo, reception staff compare three Portuguese drafts in response to a made-up question about opening times. Leave the clinic name blank. Do not paste real conversations, even if you have removed the person’s name.</p><p class="note">Keep patient names, phone numbers, photos, symptoms, medical records and appointment details out of inquiries, exercises and support requests.</p></section>
+<section id="en-3"><h2>In the browser</h2><p>In the local version reviewed, the scheduling example generates suggestions in the browser. The page reads a local usage counter. Other scenarios may send text to a server and are outside this exercise. This notice covers only the guided demo and related inquiries.</p></section>
+<section id="en-4"><h2>Data requests</h2><p>To ask about the use of your contact details, request access or correction, or seek deletion where applicable, email <a href="mailto:contato@leadbellus.com.br">contato@leadbellus.com.br</a>. Mention the channel you used and what you want to check. Do not attach identity documents or repeat sensitive information.</p></section>
+<section id="en-5"><h2>Responsibility and retention</h2><p>ResonAnza (CNPJ 67.046.121/0001-45, Belém, Brazil) controls the contact data it receives for this offer. We use your details to arrange a demo at your request as a step before entering into a contract (Brazilian LGPD, Article 7, V). We rely on our legitimate interest in handling inquiries to answer questions, provide support and keep correspondence (Article 7, IX).</p><p>Our team uses Microsoft referrals and email. We keep contact details for as long as needed to handle your request and follow up, subject to legal retention obligations. Email providers and Microsoft may process data outside Brazil. GitHub Pages logs visitor IP addresses for security. Each provider sets its own retention periods for technical logs.</p><p>For sales inquiries, email <a href="mailto:contato@leadbellus.com.br">contato@leadbellus.com.br</a>. For technical support, email <a href="mailto:suporte@leadbellus.com.br">suporte@leadbellus.com.br</a>.</p></section>
+</div></div><footer><span>LeadBellus · Guided demo</span><a href="#en">Back to top</a></footer></div></article></main></body></html>
