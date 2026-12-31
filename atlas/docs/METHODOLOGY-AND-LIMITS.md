@@ -9,6 +9,8 @@ Every number in this repository separates **Observed**, **Extracted**, **Calcula
 - **Calculated:** Deterministic physical or chemical formulas applied to extracted inputs (ion charge-balance error in meq/L, Horner BHT correction, Davisson & Criss Na-deficit vs. Ca-excess regression, PHREEQC saturation indices).
 - **Estimated / Screening:** Spatial proximity pairs (<= 1 km), interpolated aquifer surfaces (Potiguar Acu 3D grid), and regional satellite groundwater anomalies (GRACE/G3P).
 
+**What the SIAGAS counts are:** water points with pH or conductivity on record. Most are wells; the public layer also lists springs and other point types, so national and state totals are not well counts.
+
 ## 2. Hard Scientific Limits (Do Not Detach From Any Citation)
 
 1. **Spatial proximity is NOT proof of contamination:**
@@ -35,5 +37,5 @@ Every number in this repository separates **Observed**, **Extracted**, **Calcula
    - GRACE provides regional water-balance context only and **cannot validate** local 1 km aquifer models or site-level wells.
 
 6. **Northern Region / Para monitoring gap:**
-   - Public records show 3,313 SIAGAS wells and 102 ANP wells in Para, and SGB/CPRM documentation (RIGeo 503ede08, p. 30) records that a federal RIMAS station planned for Paragominas in 2012 has no public installation record in current SGB/CPRM RIMAS catalogs.
+   - Public records show 3,313 SIAGAS water points (with pH or conductivity) and 102 ANP wells in Para, and SGB/CPRM documentation (RIGeo 503ede08, p. 30) records that a federal RIMAS station planned for Paragominas in 2012 has no public installation record in current SGB/CPRM RIMAS catalogs.
    - Public catalog scarcity highlights a monitoring gap; it does not by itself measure aquifer depletion or contamination.

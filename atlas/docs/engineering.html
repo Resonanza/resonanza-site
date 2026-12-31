@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Explore the Engineering · Brazil Open Subsurface Water Atlas</title>
+<title>Subsurface Data Pipelines: 9 Engineering Case Studies</title>
+<link rel="canonical" href="https://resonanza.com.br/atlas/docs/engineering.html">
 <meta name="description" content="Nine engineering case studies turning fragmented Brazilian subsurface records into verified, reproducible data pipelines on macOS and Azure.">
 <style>
   :root {
@@ -112,7 +113,7 @@
       <a class="btn" href="index.html#sci-1">View Science Study &rarr;</a>
     </div>
     <div class="case-grid">
-      <div class="slot"><b>1. Original Data</b>31,363 oil/gas wells (ANP public CSV/shapefiles) and 157,282 groundwater wells (SGB/SIAGAS) across 26 Brazilian states and 44 basins.</div>
+      <div class="slot"><b>1. Original Data</b>31,363 oil/gas wells (ANP public CSV/shapefiles) and 157,282 SIAGAS water points with pH or conductivity on record (SGB, mostly wells) across 26 Brazilian states and 44 basins.</div>
       <div class="slot"><b>2. Technical Challenges</b>Inconsistent coordinate precision, mixed basin spelling (accented vs ASCII), legacy 2000s registrations (~75% of SIAGAS), and ~10% approximate coordinates that inflate naive spatial joins.</div>
       <div class="slot"><b>3. Architecture</b>Deterministic SQLite normalization layer feeding precomputed 1 km spatial triage tables, static state and basin CSV exports, and a client-side Leaflet web GIS that draws the screening as a 0.25-degree density grid (per-well results on request) with canvas rendering and client-side haversine radius sums.</div>
       <div class="slot"><b>4. Implementation</b>Normalized basin taxonomy (44 canonical basins), separated raw vs. strict filters (tubular, precise coords, in-use), and serialized a compact grid of per-cell counts directly into a zero-backend static explorer with CSV export of the aggregated cells.</div>
@@ -129,11 +130,11 @@
       <a class="btn" href="barcarena.html">Open Barcarena Regional Page &rarr;</a>
     </div>
     <div class="case-grid">
-      <div class="slot"><b>1. Original Data</b>3,313 public SIAGAS groundwater wells in Para across 131 municipalities, 76 Barcarena wells (depths 20–252 m, pH, EC, TDS), 102 ANP wells in Para, and SGB/RIMAS station planning records (RIGeo 503ede08, p. 30).</div>
+      <div class="slot"><b>1. Original Data</b>3,313 public SIAGAS water points with pH or conductivity in Para across 131 municipalities, 76 Barcarena wells with a recorded pH (depths 20–252 m, pH, EC, TDS), 102 ANP wells in Para, and SGB/RIMAS station planning records (RIGeo 503ede08, p. 30).</div>
       <div class="slot"><b>2. Technical Challenges</b>Missing aquifer metadata (39 of 76 Barcarena wells unlabeled), sparse conductivity records (54 of 76), and separating documented monitoring gaps from unsupported contamination claims.</div>
       <div class="slot"><b>3. Architecture</b>SQL aggregation into municipal (<code>para_municipalities_siagas.csv</code>) and well-level (<code>barcarena_public_siagas_wells.csv</code>) tables backing a 3-panel Matplotlib diagnostic figure and dedicated regional web page.</div>
-      <div class="slot"><b>4. Implementation</b>Automated aquifer label cleansing, computed depth/pH/TDS aggregates per municipality, mapped all 76 Barcarena wells scaled by depth, and cross-referenced Paragominas's uninstalled 2012 RIMAS station.</div>
-      <div class="slot"><b>5. Validation</b>Reproducibility checks enforce exact sum (3,313 Para wells across 131 cities; 76 Barcarena wells) and visual inspection confirmed zero label overlaps on the 3-panel diagnostic PNG.</div>
+      <div class="slot"><b>4. Implementation</b>Automated aquifer label cleansing, computed depth/pH/TDS aggregates per municipality, mapped the 76 Barcarena wells with a recorded pH, scaled by depth, and cross-referenced Paragominas's uninstalled 2012 RIMAS station.</div>
+      <div class="slot"><b>5. Validation</b>Reproducibility checks enforce exact sum (3,313 Para points across 131 cities; 76 Barcarena wells) and visual inspection confirmed zero label overlaps on the 3-panel diagnostic PNG.</div>
       <div class="slot lim"><b>6. Limitations</b>Proves public baseline/monitoring blind spots only; stratigraphy below ~180 m in Barcarena remains debated in public geology and cannot be settled from catalog tables alone.</div>
       <div class="slot contrib"><b>7. My Technical Contributions</b>Built the Para municipal ETL, Barcarena diagnostic plots, plain-language EN/PT documentation, and strict non-accusatory framing tied strictly to public agency sources.</div>
     </div>
@@ -231,7 +232,7 @@
       <a class="btn" href="index.html#sci-8">View Science Study &rarr;</a>
     </div>
     <div class="case-grid">
-      <div class="slot"><b>1. Original Data</b>ANP oil/gas wells (31,363), SGB/SIAGAS water wells (157,282), and ANEEL power-generation registry combined across Brazilian municipalities.</div>
+      <div class="slot"><b>1. Original Data</b>ANP oil/gas wells (31,363), SGB/SIAGAS water points with pH or conductivity (157,282), and ANEEL power-generation registry combined across Brazilian municipalities.</div>
       <div class="slot"><b>2. Technical Challenges</b>Disjoint identifiers across three federal ministries, differing coordinate datums/precisions, and preventing spatial overlap counts from being misread as operational fault or regulatory claims.</div>
       <div class="slot"><b>3. Architecture</b>Automated cross-registry spatial join engine computing municipal overlap summaries, ceded-well water reuse tracking, and power-plant proximity overlays.</div>
       <div class="slot"><b>4. Implementation</b>Identified 115 municipalities where onshore oil wells and freshwater wells overlap within 1 km, cataloged all 223 former oil wells officially ceded for water extraction (197 in RN), and flagged 41 planned/existing solar plants within 1.5 km of legacy wells.</div>
@@ -260,8 +261,8 @@
   <footer>
     <p style="margin-top:34px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);">
       <a href="references.md">Bibliography &amp; Dataset Versions</a> ·
-      <a href="../PUBLIC-VS-PRIVATE-MANIFEST.md">Public vs. Private Manifest</a> ·
-      <a href="../AUDIT-REPORT.md">Audit Report</a>
+      <a href="https://github.com/Resonanza/agua-brasil-aberto/blob/main/PUBLIC-VS-PRIVATE-MANIFEST.md">Public vs. Private Manifest</a> ·
+      <a href="https://github.com/Resonanza/agua-brasil-aberto/blob/main/AUDIT-REPORT.md">Audit Report</a>
     </p>
   </footer>
 </div>

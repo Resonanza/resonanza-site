@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barcarena &amp; Para Regional Research · Brazil Open Subsurface Water Atlas</title>
+<title>Barcarena &amp; Pará Groundwater Wells: SIAGAS Data Audit</title>
+<meta name="description" content="Audit of 3,313 SIAGAS water points in 131 Pará municipalities, with 76 Barcarena wells with recorded pH to download as CSV, and the monitoring gaps.">
+<link rel="canonical" href="https://resonanza.com.br/atlas/docs/barcarena.html">
 <style>
   :root { --bg:#04140f; --panel:#082018; --border:#173f30; --text:#eef5f0; --muted:#93b7a6; --emerald:#3ddc9b; --gold:#fbbf24; --sky:#38bdf8; }
   * { box-sizing:border-box; }
@@ -44,7 +46,7 @@
   </nav>
 
   <h1>Barcarena &amp; Para — Groundwater Baseline &amp; Monitoring Gaps</h1>
-  <p class="sub">Public-register audit of 3,313 SIAGAS water wells across 131 Para municipalities and all 76 public wells in Barcarena, cross-checked with SGB/RIMAS federal monitoring documentation.</p>
+  <p class="sub">Public-register audit of 3,313 SIAGAS water points with pH or conductivity (mostly wells) across 131 Para municipalities, including the 76 Barcarena wells with a recorded pH, cross-checked with SGB/RIMAS federal monitoring documentation.</p>
 
   <div class="fig">
     <img src="../figures/para-barcarena-groundwater-public-data.png" alt="Para and Barcarena public SIAGAS groundwater graphic">
@@ -52,9 +54,9 @@
 
   <div class="grid2">
     <div class="card"><h3>1. What problem exists</h3><p>Barcarena and northeastern Para host major Amazonian port, industrial, alumina/mining logistics, and fast-growing urban communities that draw heavily from underground freshwater. Yet the public baseline describing which aquifer layers supply deep wells and how water levels behave over time is incomplete.</p></div>
-    <div class="card"><h3>2. What public information was available</h3><p>SGB/CPRM's SIAGAS national catalog (3,313 wells in Para; 76 in Barcarena with coordinates, depths, pH, and 54 conductivity/TDS entries), SGB's RIMAS network documentation (RIGeo 503ede08, p. 30), and ANP's public well catalog (102 wells in Para across Amazonas, Marajo, Para-Maranhao, and Foz do Amazonas).</p></div>
-    <div class="card"><h3>3. What I built to investigate it</h3><p>Automated extraction and municipal aggregation pipelines across all 131 Para municipalities, depth-vs-pH and spatial aquifer-label diagnostics for all 76 Barcarena wells, and cross-checks against SGB's published RIMAS station inventory.</p></div>
-    <div class="card"><h3>4. What the results actually demonstrate</h3><p>In Barcarena, public wells average <b>101.6 m deep</b> (range 20-252 m, deeper than Belem's 75.6 m), with naturally fresh, acidic water (mean <b>pH 5.28</b>, mean TDS <b>103.4 mg/L</b>). Crucially, <b>39 of 76 wells (51%) have no aquifer labeled</b> in SIAGAS. In Paragominas (110 SIAGAS wells), SGB planned a federal RIMAS station in <b>2012</b> that has no public installation record in current SGB/CPRM RIMAS catalogs (nearest active stations: Inhangapi ~203 km, Jacunda ~205 km).</p></div>
+    <div class="card"><h3>2. What public information was available</h3><p>SGB/CPRM's SIAGAS national catalog (3,313 points with pH or conductivity in Para; 76 wells in Barcarena with coordinates, depths and pH, 54 of them with conductivity/TDS), SGB's RIMAS network documentation (RIGeo 503ede08, p. 30), and ANP's public well catalog (102 wells in Para across Amazonas, Marajo, Para-Maranhao, and Foz do Amazonas).</p></div>
+    <div class="card"><h3>3. What I built to investigate it</h3><p>Automated extraction and municipal aggregation pipelines across all 131 Para municipalities, depth-vs-pH and spatial aquifer-label diagnostics for the 76 Barcarena wells with a recorded pH, and cross-checks against SGB's published RIMAS station inventory.</p></div>
+    <div class="card"><h3>4. What the results actually demonstrate</h3><p>The 76 Barcarena wells with a recorded pH average <b>101.6 m deep</b> (range 20-252 m, deeper than Belem's 75.6 m), with naturally fresh, acidic water (mean <b>pH 5.28</b>, mean TDS <b>103.4 mg/L</b>). Crucially, <b>39 of 76 wells (51%) have no aquifer labeled</b> in SIAGAS. In Paragominas (110 SIAGAS points), SGB planned a federal RIMAS station in <b>2012</b> that has no public installation record in current SGB/CPRM RIMAS catalogs (nearest active stations: Inhangapi ~203 km, Jacunda ~205 km).</p></div>
     <div class="card"><h3>5. What remains uncertain</h3><p>Below ~180 m in Barcarena, public geological studies still debate stratigraphic attribution (Pirabas vs. lower Barreiras vs. Marajo Formation). Public SIAGAS snapshots cannot measure pumping interference, seasonal drawdown, or site-specific chemistry trends without continuous piezometric monitoring.</p></div>
     <div class="card"><h3>6. Why it matters to industry, researchers &amp; governments</h3><p>Municipal water utilities, state regulators (SEMAS-PA), federal agencies (SGB/CPRM, ANA), university researchers (UFPA), and industrial port/mining operators around Barcarena and Paragominas all rely on the same shared aquifers. An open, well-labeled public baseline protects both water security and operational permitting — without implying misconduct by any party.</p></div>
   </div>
@@ -63,7 +65,7 @@
     <strong>EXPLICIT LIMIT:</strong> Missing aquifer labels in SIAGAS and an uninstalled federal RIMAS station in Paragominas prove a <b>public monitoring and documentation gap</b>, NOT measured contamination or confirmed drawdown. Local risk assessment requires direct field piezometry and open lab sampling.
   </div>
 
-  <h2>All 76 Public Barcarena SIAGAS Wells (<a href="../data/regional/barcarena_public_siagas_wells.csv">Download CSV</a>)</h2>
+  <h2>The 76 Barcarena SIAGAS Wells with a Recorded pH (<a href="../data/regional/barcarena_public_siagas_wells.csv">Download CSV</a>)</h2>
   <div style="overflow-x:auto;max-height:460px;overflow-y:auto;">
     <table>
       <thead><tr><th>SIAGAS ID</th><th>Aquifer Label</th><th>Depth (m)</th><th>pH</th><th>EC (uS/cm)</th><th>TDS (mg/L)</th><th>Lat</th><th>Lon</th></tr></thead>

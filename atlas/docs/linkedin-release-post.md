@@ -19,7 +19,7 @@ The project brings together:
 
 • An inventory of 52,701 historical documents from Brazil's oil regulator (ANP), including 8,099 PDFs indexed with extracted technical data.
 
-• Integrated spatial screening across 31,363 oil wells and 157,282 groundwater wells, covering 26 states and 44 sedimentary basins. Spatial proximity is used as a screening criterion, not as evidence of contamination.
+• Integrated spatial screening across 31,363 oil wells and 157,282 SIAGAS water points with pH or conductivity (mostly wells), covering 26 states and 44 sedimentary basins. Spatial proximity is used as a screening criterion, not as evidence of contamination.
 
 • A three-dimensional reconstruction of the Açu Aquifer using 451 wells, evaluated through spatially blocked cross-validation, with a median aquifer-top prediction error of 24 metres within 10 km of control wells and increasing uncertainty with distance.
 
@@ -65,7 +65,7 @@ O projeto reúne:
 
 • Um inventário de 52.701 documentos históricos da ANP, incluindo 8.099 PDFs indexados com dados técnicos extraídos.
 
-• Triagem espacial integrada de 31.363 poços de petróleo e 157.282 poços de água subterrânea, cobrindo 26 estados e 44 bacias sedimentares. A proximidade espacial é usada como critério de triagem, não como evidência de contaminação.
+• Triagem espacial integrada de 31.363 poços de petróleo e 157.282 pontos de água subterrânea do SIAGAS com pH ou condutividade (na maioria poços), cobrindo 26 estados e 44 bacias sedimentares. A proximidade espacial é usada como critério de triagem, não como evidência de contaminação.
 
 • Reconstrução tridimensional do Aquífero Açu a partir de 451 poços, avaliada por validação cruzada em blocos espaciais, com erro mediano de 24 metros no topo até 10 km dos poços de controle e incerteza crescente com a distância.
 

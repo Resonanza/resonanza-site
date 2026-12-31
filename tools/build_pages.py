@@ -160,7 +160,7 @@ def head(depth, rel, title_en, title_pt, desc_en, desc_pt, schema, articles=Fals
 <meta property="og:site_name" content="ResonAnza">
 <meta property="og:title" content="{a(og_title)}">
 <meta property="og:description" content="{a(desc_en)}">
-<meta property="og:image" content="{SITE}/og.jpg?v=2026-12-16">
+<meta property="og:image" content="{SITE}/og.jpg?v=2026-12-31">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ResonAnza: applied geoscience intelligence for water, energy and well integrity, with the Açu aquifer maps">
@@ -169,7 +169,7 @@ def head(depth, rel, title_en, title_pt, desc_en, desc_pt, schema, articles=Fals
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{a(og_title)}">
 <meta name="twitter:description" content="{a(desc_en)}">
-<meta name="twitter:image" content="{SITE}/og.jpg?v=2026-12-16">
+<meta name="twitter:image" content="{SITE}/og.jpg?v=2026-12-31">
 <script type="application/ld+json">
 {json.dumps(schema, ensure_ascii=False)}
 </script>
@@ -475,10 +475,10 @@ def build_orquestra():
 <section class="alt" id="base" aria-labelledby="bs-h"><div class="wrap">
  <div class="sec-h">{T("What it holds", "O que ela contém", "span", "eyebrow")}{T("The public base, as of 16 Dec 2026.", "A base pública, em 16/12/2026.", "h2", "", ' id="bs-h"')}</div>
  <div class="g4">
-  <div class="card feat"><span class="num">52,752</span>{P("ANP well folders processed by OCR.", "pastas de poço da ANP processadas por OCR.")}{T("Read from document", "Lido do documento", "span", "tag l")}</div>
+  <div class="card feat"><span class="num">52,701</span>{P("ANP well PDFs converted to text.", "PDFs de poço da ANP convertidos em texto.")}{T("Read from document", "Lido do documento", "span", "tag l")}</div>
   <div class="card feat"><span class="num">~20,500</span>{P("log files (well logs).", "arquivos de perfis de poço.")}{T("Read from document", "Lido do documento", "span", "tag l")}</div>
   <div class="card feat"><span class="num">31,363</span>{P("ANP wells in the registry.", "poços da ANP no cadastro.")}{T("Measured", "Medido", "span", "tag m")}</div>
-  <div class="card feat"><span class="num">157,282</span>{P("SIAGAS water wells: 138,990 with conductivity, 97,681 fresh.", "poços de água do SIAGAS: 138.990 com condutividade, 97.681 doces.")}{T("Measured", "Medido", "span", "tag m")}</div>
+  <div class="card feat"><span class="num">157,282</span>{P("SIAGAS water points with pH or conductivity: 139,820 with conductivity, 98,503 fresh.", "pontos de água do SIAGAS com pH ou condutividade: 139.820 com condutividade, 98.503 doces.")}{T("Measured", "Medido", "span", "tag m")}</div>
  </div>
  {P("Also held: 4,798 bottom-hole temperatures from 4,236 wells (2,910 after quality control) and 7,000 water analyses from 1,738 wells. Sources are public: ANP and SIAGAS (Geological Survey of Brazil), plus published studies used as references.", "Também constam 4.798 temperaturas de fundo de 4.236 poços (2.910 após o controle de qualidade) e 7.000 análises de água de 1.738 poços. As fontes são públicas: ANP e SIAGAS (Serviço Geológico do Brasil), mais estudos publicados usados como referência.", "note-s")}
 </div></section>
@@ -533,7 +533,7 @@ def build_casos():
    {stage("ok", "Operational demonstration", "Demonstração operacional")}
    {T("Case 1 · Screening of mature onshore fields", "Caso 1 · Triagem de campos maduros em terra", "h2", "", ' id="c1-h" style="margin:12px 0"')}
    {P("<b>Question.</b> Which abandoned or injection wells lie within 1 km of a registered fresh-water well, and in what order should they be checked?", "<b>Pergunta.</b> Quais poços abandonados ou de injeção ficam a até 1 km de um poço de água doce cadastrado, e em que ordem conferi-los?")}
-   {P("<b>Data and method.</b> ANP well registry crossed with SIAGAS. Fresh means up to 500 mg/L, estimated from conductivity. Pairs within 1 km. The “ceded” category (223 wells) is excluded because its meaning is undetermined.", "<b>Dados e método.</b> Cadastro de poços da ANP cruzado com o SIAGAS. Doce significa até 500 mg/L, estimado pela condutividade. Pares a até 1 km. A categoria “cedido” (223 poços) foi excluída por ter significado indeterminado.", "", ' style="margin-top:10px"')}
+   {P("<b>Data and method.</b> ANP well registry crossed with SIAGAS. Fresh means up to 500 mg/L, estimated from conductivity. Pairs within 1 km. The 223 wells ANP lists as ceded for water extraction are not part of these numbers.", "<b>Dados e método.</b> Cadastro de poços da ANP cruzado com o SIAGAS. Doce significa até 500 mg/L, estimado pela condutividade. Pares a até 1 km. Os 223 poços que a ANP lista como cedidos para captação de água não entram nestes números.", "", ' style="margin-top:10px"')}
    {P("<b>Result.</b> 1,303 wells = 1,010 abandoned + 293 injection or disposal; 657 in Sergipe. Recôncavo: 143 (135 + 8). Potiguar: 101 abandoned. By state: SE 657, ES 199, BA 154, RN 99, AL 76, AM 60, MA 26, others 32. Also screened for water risk: 363 wells, 24 at level 1 (23 in Sergipe).", "<b>Resultado.</b> 1.303 poços = 1.010 abandonados + 293 de injeção ou descarte; 657 em Sergipe. Recôncavo: 143 (135 + 8). Potiguar: 101 abandonados. Por UF: SE 657, ES 199, BA 154, RN 99, AL 76, AM 60, MA 26, outros 32. Na triagem de risco hídrico: 363 poços triados, 24 de nível 1 (23 em SE).", "", ' style="margin-top:10px"')}
    <div class="callout">{T("<b>Limitation.</b> This is a screening ceiling: about 10% of the pairs have approximate coordinates, and a strict filter leaves about 830 wells. Proximity is not evidence of contamination. Level 1 is a screening result, not proven risk.", "<b>Limitação.</b> É um teto de triagem: cerca de 10% dos pares têm coordenada aproximada, e um filtro rigoroso deixa cerca de 830 poços. Proximidade não é evidência de contaminação. O nível 1 é resultado de triagem, não risco comprovado.")}</div>
    <p style="margin-top:12px">{T("Equivalent deliverables:", "Entregas equivalentes:", "strong")} <a href="../servicos/#entregas" data-pt="relatório de triagem, mapa de proximidade e ficha por poço">screening report, proximity map and well sheet</a>.</p>
