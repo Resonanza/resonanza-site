@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brazil Open Subsurface Water Atlas · ResonAnza Open Research</title>
-<meta name="description" content="From decades of fragmented geological records to interactive, reproducible environmental intelligence across Brazil's onshore basins and groundwater systems.">
+<title>Brazil Oil and Water Wells: Open Water Atlas | ResonAnza</title>
+<link rel="canonical" href="https://resonanza.com.br/atlas/docs/index.html">
+<meta name="description" content="Open atlas of Brazil groundwater and well data: 31,363 ANP oil wells crossed with 157,282 SIAGAS water points in 26 states, with a map.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
@@ -238,7 +239,7 @@
       <div>
         <h3>1. National Water Intelligence (ANP x SIAGAS)</h3>
         <span class="ep est">Estimated Screening</span>
-        <p><b>Built:</b> Spatial cross-match of 31,363 ANP oil wells against 157,282 SIAGAS water wells across 26 states and 44 basins.</p>
+        <p><b>Built:</b> Spatial cross-match of 31,363 ANP oil wells against 157,282 SIAGAS water points with pH or conductivity on record (mostly wells) across 26 states and 44 basins.</p>
         <p><b>Demonstrates:</b> 1,303 abandoned (1,010) or injection (293) oil wells sit within 1 km of registered freshwater (~830 under stricter filters), plus 223 oil wells ceded for water extraction.</p>
       </div>
       <p><a href="engineering.html#eng-1">Engineering Case Study 1 &rarr;</a></p>
@@ -249,8 +250,8 @@
       <div>
         <h3>2. Barcarena &amp; Para Monitoring Gaps</h3>
         <span class="ep">Observed Public Register</span>
-        <p><b>Built:</b> Municipal SIAGAS audit across 131 Para cities (3,313 wells) and all 76 public Barcarena wells (20-252 m, mean pH 5.28, TDS 103.4 mg/L) cross-checked against SGB/RIMAS.</p>
-        <p><b>Demonstrates:</b> 51% of Barcarena's public wells (39/76) have no aquifer label; SGB's 2012 planned RIMAS station in Paragominas (RIGeo 503ede08, p. 30) has no public installation record in current SGB/CPRM RIMAS catalogs.</p>
+        <p><b>Built:</b> Municipal SIAGAS audit across 131 Para cities (3,313 SIAGAS points) and the 76 Barcarena wells with a recorded pH (20-252 m, mean pH 5.28, TDS 103.4 mg/L) cross-checked against SGB/RIMAS.</p>
+        <p><b>Demonstrates:</b> 51% of those Barcarena wells (39/76) have no aquifer label; SGB's 2012 planned RIMAS station in Paragominas (RIGeo 503ede08, p. 30) has no public installation record in current SGB/CPRM RIMAS catalogs.</p>
         <p><a href="barcarena.html">Barcarena Regional Page &rarr;</a> · <a href="engineering.html#eng-2">Engineering Case Study 2 &rarr;</a></p>
       </div>
       <div class="unc"><b>Uncertain:</b> Public documentation gaps do not prove contamination or drawdown; deep stratigraphy below ~180 m remains debated in public literature.</div>
@@ -337,9 +338,9 @@
   <h2 data-en="3. Real Evidence Gallery — Documents, Maps &amp; Scientific Charts" data-pt="3. Galeria de Evidências Reais — Documentos, Mapas e Gráficos">3. Real Evidence Gallery — Documents, Maps &amp; Scientific Charts</h2>
 
   <div class="vis-card">
-    <img src="../figures/para-barcarena-groundwater-public-data.png" alt="Para and Barcarena real SIAGAS groundwater wells">
+    <img src="../figures/para-barcarena-groundwater-public-data.png" alt="Para SIAGAS water points with pH or conductivity, and the 76 Barcarena wells with a recorded pH">
     <div class="vis-cap">
-      <div class="cap-ok"><b>What this shows (Barcarena &amp; Para):</b> All 76 public SIAGAS wells in Barcarena (20-252 m deep, mean pH 5.28, fresh mean TDS 103.4 mg/L) and the top 10 Para municipalities (3,313 total). 51% of Barcarena wells lack an aquifer label; Paragominas's 2012 RIMAS station has no public installation record in current SGB/CPRM RIMAS catalogs.</div>
+      <div class="cap-ok"><b>What this shows (Barcarena &amp; Para):</b> The 76 Barcarena wells with a recorded pH (20-252 m deep, mean pH 5.28, fresh mean TDS 103.4 mg/L) and the top 10 Para municipalities (3,313 SIAGAS points with pH or conductivity). 51% of those 76 wells lack an aquifer label; Paragominas's 2012 RIMAS station has no public installation record in current SGB/CPRM RIMAS catalogs.</div>
       <div class="cap-no"><b>What it does NOT prove:</b> Proves a public baseline and monitoring gap, not contamination or drawdown by any specific operator.</div>
     </div>
   </div>
@@ -381,7 +382,7 @@
     <div class="gloss-item"><b>Spatial Cross-Validation</b>Testing an underground map by hiding whole geographic clusters of wells, predicting their depth from neighbors, and measuring how far off the map is as distance increases.</div>
     <div class="gloss-item"><b>BHT &amp; Horner Correction</b>Drilling mud cools the bottom of an oil well. Horner correction uses multiple temperature readings after drilling stops to estimate true rock temperature.</div>
     <div class="gloss-item"><b>GRACE Satellite Gravimetry</b>NASA/GFZ twin satellites that measure tiny changes in Earth's gravity caused by huge regional shifts in water mass (~300 km footprint — regional scale only).</div>
-    <div class="gloss-item"><b>ANP · SIAGAS · RIMAS</b>Brazil's public registries: ANP (oil/gas wells), SIAGAS (federal groundwater well catalog), and RIMAS (continuous federal groundwater level monitoring network).</div>
+    <div class="gloss-item"><b>ANP · SIAGAS · RIMAS</b>Brazil's public registries: ANP (oil/gas wells), SIAGAS (federal groundwater well catalog; the counts here are its water points with pH or conductivity on record, mostly wells), and RIMAS (continuous federal groundwater level monitoring network).</div>
   </div>
 
   <h2 data-en="5. Explore &amp; Download All Public Tables" data-pt="5. Explore e Baixe Todas as Tabelas Públicas">5. Explore &amp; Download All Public Tables</h2>
@@ -618,7 +619,7 @@ function rebuildLayers() {
     }).bindPopup(
       `<b>Paragominas (PA) — Federal RIMAS Gap</b><br>` +
       `SGB/CPRM planned a RIMAS groundwater station in 2012 (RIGeo 503ede08, p. 30). No public installation record in current SGB/CPRM RIMAS/WFS catalogs.<br>` +
-      `110 public SIAGAS wells in municipality. <a href="barcarena.html">Para Study</a>`
+      `110 public SIAGAS water points in municipality. <a href="barcarena.html">Para Study</a>`
     ).addTo(regionalGroup);
 
     L.circle([-12.8, -45.8], {
@@ -732,7 +733,7 @@ function render() {
   const tbl = document.getElementById('tbl');
   if (mode === 'states') {
     const rows = STATES.filter(r => (!onlyHits || Number(r.abandoned_or_injection_within_1km) > 0) && (!q || r.state_uf.toLowerCase().includes(q)));
-    tbl.innerHTML = `<thead><tr><th>State</th><th>ANP Oil Wells</th><th>SIAGAS Water Wells</th><th>Abandoned &lt;=1km</th><th>Injection &lt;=1km</th><th>Total &lt;=1km</th><th>Ceded (Water)</th></tr></thead><tbody>` +
+    tbl.innerHTML = `<thead><tr><th>State</th><th>ANP Oil Wells</th><th>SIAGAS Water Points</th><th>Abandoned &lt;=1km</th><th>Injection &lt;=1km</th><th>Total &lt;=1km</th><th>Ceded (Water)</th></tr></thead><tbody>` +
       rows.map(r => `<tr><td>${r.state_uf}</td><td>${fmt(r.anp_oil_wells_total)}</td><td>${fmt(r.siagas_water_wells_total)}</td><td class="${Number(r.abandoned_within_1km_freshwater)>0?'hl':''}">${fmt(r.abandoned_within_1km_freshwater)}</td><td class="${Number(r.injection_within_1km_freshwater)>0?'warn':''}">${fmt(r.injection_within_1km_freshwater)}</td><td class="${Number(r.abandoned_or_injection_within_1km)>0?'hl':''}">${fmt(r.abandoned_or_injection_within_1km)}</td><td>${fmt(r.ceded_for_water_extraction)}</td></tr>`).join('') + `</tbody>`;
   } else if (mode === 'basins') {
     const rows = BASINS.filter(r => (!onlyHits || Number(r.abandoned_or_injection_within_1km) > 0) && (!q || r.basin.toLowerCase().includes(q)));
@@ -740,7 +741,7 @@ function render() {
       rows.map(r => `<tr><td>${r.basin}</td><td>${fmt(r.anp_oil_wells_total)}</td><td class="${Number(r.abandoned_within_1km_freshwater)>0?'hl':''}">${fmt(r.abandoned_within_1km_freshwater)}</td><td class="${Number(r.injection_within_1km_freshwater)>0?'warn':''}">${fmt(r.injection_within_1km_freshwater)}</td><td class="${Number(r.abandoned_or_injection_within_1km)>0?'hl':''}">${fmt(r.abandoned_or_injection_within_1km)}</td><td>${fmt(r.ceded_for_water_extraction)}</td><td>${fmt(r.indexed_well_profiles)}</td><td>${fmt(r.extracted_water_analysis_rows)}</td><td>${fmt(r.indexed_source_files)}</td></tr>`).join('') + `</tbody>`;
   } else {
     const rows = PARA_MUNIS.filter(r => !q || r.municipality.toLowerCase().includes(q));
-    tbl.innerHTML = `<thead><tr><th>Para Municipality</th><th>SIAGAS Wells</th><th>Unlabeled Aquifer</th><th>Avg Depth (m)</th><th>Max Depth (m)</th><th>Avg pH</th><th>Avg EC (uS/cm)</th><th>Avg TDS (mg/L)</th></tr></thead><tbody>` +
+    tbl.innerHTML = `<thead><tr><th>Para Municipality</th><th>SIAGAS Points</th><th>Unlabeled Aquifer</th><th>Avg Depth (m)</th><th>Max Depth (m)</th><th>Avg pH</th><th>Avg EC (uS/cm)</th><th>Avg TDS (mg/L)</th></tr></thead><tbody>` +
       rows.map(r => `<tr><td>${r.municipality}</td><td class="hl">${fmt(r.siagas_wells)}</td><td class="${Number(r.unlabeled_aquifer_wells)>0?'gold-t':''}">${fmt(r.unlabeled_aquifer_wells)}</td><td>${fmt(r.avg_depth_m)}</td><td>${fmt(r.max_depth_m)}</td><td>${fmt(r.avg_ph)}</td><td>${fmt(r.avg_ec_us_cm)}</td><td>${fmt(r.avg_tds_mg_l)}</td></tr>`).join('') + `</tbody>`;
   }
 }

@@ -9,6 +9,7 @@
   "national_registers": {
     "anp_oil_wells_total": 31363,
     "siagas_water_wells_total": 157282,
+    "siagas_water_wells_definition": "SIAGAS water points with pH or conductivity on record (mostly wells; the public layer also lists springs and other point types)",
     "indexed_source_files": 71679,
     "indexed_pdfs_with_extracted_data": 8099,
     "indexed_well_profiles": 8134,
